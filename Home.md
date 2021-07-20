@@ -1,0 +1,53 @@
+# Howto
+#### fully remove a pod
+#### restore a pod folder (or folder in a pod)
+#### blacklist pod names
+# Server Management
+## Server Host
+solidcommunity.net is hosted on a paid plan on DigitalOcean
+There are 2 volumes : 
+- /mnt/volume_lon1_01. It’s 100G, and is approx 50% utilized right now. (june 2021)
+- /mnt/volume_lon1_03 is used for backup.
+## Server administration
+### let's encrypt certificates
+### nginx is used 
+- to redirect http to https
+- use of defaults parameter are limiting the unit file size
+### pm2 : solid-server instances are managed using pm2
+### solidcommunity.net
+#### solid app :
+```
+solid-config : 
+  ~/solid-config
+solid app : 
+  ~/usr/local/lib # npm install solid-server ## this is a local installation
+  ~/usr/local/bin --> ../lib/node_modules/solid-server/bin/solid
+```
+#### due to a harsh migration from solid.community in automn 2020. The implementation is clumsy
+- data location : /mnt/volume_lon1_01/solid.community
+- .db location : /mnt/volume_lon1_01/.db
+#### pm2
+```
+new instance
+  root@solidcommunity:/usr/local/bin# pm2 start solid -- start --config-file ~/solid-config/config.json
+update
+  # pm2 restart solid
+```
+### test-server : solidcommunity.net:8443
+#### app
+```
+  # cd /home/solid/test-solid
+  # git clone https://github.com/solid/node-solid-server
+  # npm ci
+new instance
+  # pm2 start --name test-solid bin/solid -- start
+update
+  # pm2 restart test-solid
+```
+### backup
+#### a cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
+```
+  0 1 * * 0 rsync -a /mnt/volume_lon1_01/solid.community/ /mnt/volume_lon1_03/solidcommunity.net/data --stats > /var/log/solid/$(date +\%Y\%m\%d)-data.log
+  0 2 * * 0 rsync -a /mnt/volume_lon1_01/.db/ /mnt/volume_lon1_03/solidcommunity.net/.db --stats > /var/log/solid/$(date +\%Y\%m\%d)-.db.log
+```
+#### rsync backup do not delete files for the time being. It shall be implemented someday.
