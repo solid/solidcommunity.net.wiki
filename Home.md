@@ -1,7 +1,7 @@
 # Howto
 #### fully remove a pod
-#### restore a pod folder (or folder in a pod)
-#### blacklist pod names
+#### restore a pod folder (or folder in a pod) [see backup](https://github.com/solid/solidcommunity.net/wiki/Home/#backup)
+#### blacklist pod names [issue#6](https://github.com/solid/solidcommunity.net/issues/6)
 # Server Management
 ## Server Host
 solidcommunity.net is hosted on a paid plan on DigitalOcean
