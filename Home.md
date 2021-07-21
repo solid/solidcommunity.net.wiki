@@ -20,12 +20,12 @@ There are 2 volumes :
 solid-config : 
   root@solidcommunity:/solid-config  
 
-solid app : `~/usr/local/bin --> ../lib/node_modules/solid-server/bin/solid`
-  # cd ~/usr/local/lib
+solid app : `/usr/local/bin --> ../lib/node_modules/solid-server/bin/solid`
+  # cd /usr/local/lib
   # npm install solid-server ## this is a local installation
 
 pm2 new instance
-  # cd ~/usr/local/bin
+  # cd /usr/local/bin
   # pm2 start solid -- start --config-file ~/solid-config/config.json
   # pm2 save
 pm2 update
