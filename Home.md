@@ -1,7 +1,7 @@
 # Howto
-#### fully remove a pod : [reclaim a subdomain](https://gitlab.com/solid.community/support/-/wikis/home#how-to-reclaim-a-subdomain)
-#### restore a pod folder (or folder in a pod) [see backup](https://github.com/solid/solidcommunity.net/wiki/Home/#backup)
-#### blacklist pod names [issue#6](https://github.com/solid/solidcommunity.net/issues/6)
+- fully remove a pod : [reclaim a subdomain](https://gitlab.com/solid.community/support/-/wikis/home#how-to-reclaim-a-subdomain)
+- restore a pod folder (or folder in a pod) [see backup](https://github.com/solid/solidcommunity.net/wiki/Home/#backup)
+- blacklist pod names [issue#6](https://github.com/solid/solidcommunity.net/issues/6)
 # Server Management
 ## Server Host
 solidcommunity.net is hosted on a paid plan on DigitalOcean
@@ -15,44 +15,49 @@ There are 2 volumes :
 - use of defaults parameter are limiting the unit file size
 ### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
 ### solidcommunity.net instance
-#### solid app :
+- solid app :
 ```
 solid-config : 
-  ~/solid-config  
-solid app : 
-  ~/usr/local/lib # npm install solid-server ## this is a local installation
-  ~/usr/local/bin --> ../lib/node_modules/solid-server/bin/solid
-```
-#### storage : due to a harsh migration from solid.community in automn 2020. The implementation is clumsy
-- data location : /mnt/volume_lon1_01/solid.community
-- .db location : /mnt/volume_lon1_01/.db
-#### pm2
-```
-new instance
-  root@solidcommunity:/usr/local/bin# pm2 start solid -- start --config-file ~/solid-config/config.json
-update
+  root@solidcommunity:/solid-config  
+
+solid app : `~/usr/local/bin --> ../lib/node_modules/solid-server/bin/solid`
+  # cd ~/usr/local/lib
+  # npm install solid-server ## this is a local installation
+
+pm2 new instance
+  # cd ~/usr/local/bin
+  # pm2 start solid -- start --config-file ~/solid-config/config.json
+  # pm2 save
+pm2 update
   # pm2 restart solid
+
 ```
-### test-server instance: solidcommunity.net:8443 
-#### app
+- storage : due to a harsh migration from solid.community in automn 2020. The implementation is clumsy
+  - data location : /mnt/volume_lon1_01/solid.community
+  - .db location : /mnt/volume_lon1_01/.db
+
+### solidcommunity.net:8443 test-server instance
+- app
 ```
   # cd /home/solid/test-solid
   # git clone https://github.com/solid/node-solid-server
   # npm ci
 new instance
   # pm2 start --name test-solid bin/solid -- start
+  # pm2 save
 update
   # pm2 restart test-solid
 ```
-#### storage : data and .db
+- storage : data and .db
 ```
 root@solidcommunity:/mnt/volume_lon1_01/test-solidcommunity.net# ls -a
 .  ..  .db  data
 ```
 ### backup
-#### a cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
+- a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
 ```
   0 1 * * 0 rsync -a /mnt/volume_lon1_01/solid.community/ /mnt/volume_lon1_03/solidcommunity.net/data --stats > /var/log/solid/$(date +\%Y\%m\%d)-data.log
   0 2 * * 0 rsync -a /mnt/volume_lon1_01/.db/ /mnt/volume_lon1_03/solidcommunity.net/.db --stats > /var/log/solid/$(date +\%Y\%m\%d)-.db.log
 ```
-#### rsync backup do not delete files for the time being. It shall be implemented someday.
+- Summary logs available at /var/log/solid
+- rsync backup do not delete files for the time being. It shall be implemented someday with a backup rotation.
