@@ -1,5 +1,5 @@
 # Howto
-#### fully remove a pod
+#### fully remove a pod : [reclaim a subdomain](https://gitlab.com/solid.community/support/-/wikis/home#how-to-reclaim-a-subdomain)
 #### restore a pod folder (or folder in a pod) [see backup](https://github.com/solid/solidcommunity.net/wiki/Home/#backup)
 #### blacklist pod names [issue#6](https://github.com/solid/solidcommunity.net/issues/6)
 # Server Management
@@ -9,12 +9,12 @@ There are 2 volumes :
 - /mnt/volume_lon1_01. It’s 100G, and is approx 50% utilized right now. (june 2021)
 - /mnt/volume_lon1_03 is used for backup.
 ## Server administration
-### let's encrypt certificates
+### let's encrypt certificates [issue#18](https://github.com/solid/solidcommunity.net/issues/18)
 ### nginx is used 
-- to redirect [http to https](https://github.com/solid/solidcommunity.net/issues/8)
+- to redirect http to https [issue#8](https://github.com/solid/solidcommunity.net/issues/8)
 - use of defaults parameter are limiting the unit file size
 ### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
-### solidcommunity.net
+### solidcommunity.net instance
 #### solid app :
 ```
 solid-config : 
@@ -33,7 +33,7 @@ new instance
 update
   # pm2 restart solid
 ```
-### test-server : solidcommunity.net:8443
+### test-server instance: solidcommunity.net:8443 
 #### app
 ```
   # cd /home/solid/test-solid
