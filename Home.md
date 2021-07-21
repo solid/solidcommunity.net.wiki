@@ -11,19 +11,19 @@ There are 2 volumes :
 ## Server administration
 ### let's encrypt certificates
 ### nginx is used 
-- to redirect http to https
+- to redirect [http to https](https://github.com/solid/solidcommunity.net/issues/8)
 - use of defaults parameter are limiting the unit file size
-### pm2 : solid-server instances are managed using pm2
+### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
 ### solidcommunity.net
 #### solid app :
 ```
 solid-config : 
-  ~/solid-config
+  ~/solid-config  
 solid app : 
   ~/usr/local/lib # npm install solid-server ## this is a local installation
   ~/usr/local/bin --> ../lib/node_modules/solid-server/bin/solid
 ```
-#### due to a harsh migration from solid.community in automn 2020. The implementation is clumsy
+#### storage : due to a harsh migration from solid.community in automn 2020. The implementation is clumsy
 - data location : /mnt/volume_lon1_01/solid.community
 - .db location : /mnt/volume_lon1_01/.db
 #### pm2
@@ -43,6 +43,11 @@ new instance
   # pm2 start --name test-solid bin/solid -- start
 update
   # pm2 restart test-solid
+```
+#### storage : data and .db
+```
+root@solidcommunity:/mnt/volume_lon1_01/test-solidcommunity.net# ls -a
+.  ..  .db  data
 ```
 ### backup
 #### a cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
