@@ -2,6 +2,7 @@
 - fully remove a pod : [reclaim a subdomain](https://gitlab.com/solid.community/support/-/wikis/home#how-to-reclaim-a-subdomain)
 - restore a pod folder (or folder in a pod) [see backup](https://github.com/solid/solidcommunity.net/wiki/Home/#backup)
 - blacklist pod names [issue#6](https://github.com/solid/solidcommunity.net/issues/6)
+- migrate old contacts group from NSS < v5.6.7 [issue#50](https://github.com/solid/solidcommunity.net/issues/50)
 # Server Management
 ## Server Host
 solidcommunity.net is hosted on a paid plan on DigitalOcean
