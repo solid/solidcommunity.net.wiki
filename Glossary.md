@@ -1,4 +1,5 @@
 Glossary of Common terms used in the solid environnement.
+You can also see https://github.com/solid/vocab/tree/specification-terms
 
 # Glossary
 - CRUD : Create, Read, Update, Delete (in solid used in conjonction with a RESTful API)
@@ -16,9 +17,10 @@ Glossary of Common terms used in the solid environnement.
 - [solidos](https://github.com/solid/solidos) (used to be mashlib) : web app used to display linked data (pod data's or external linked data) implemented by default in NSS
 - [solid specifications](https://github.com/solid/specifications) : set of rules relative to solid server implementation 
 - SPARQL Query Language for RDF
-- turtle, JsonLD : RDF syntax notation used to describe linked data
-- W3C : World Wide Web Consortium (elaborates recommendations and specifications)
-- WAC : Web Access Control
+- Store, kb ... : graph representation of linked data in computer memory
+- turtle, JsonLD, [RDFa](https://en.wikipedia.org/wiki/RDFa) : RDF syntax notation used to describe linked data
+- [W3C](https://en.wikipedia.org/wiki/World_Wide_Web_Consortium) : World Wide Web Consortium (elaborates recommendations and specifications)
+- [WAC](https://www.w3.org/wiki/WebAccessControl) : Web Access Control
 - WPS : Websocket Pub Sub (notifications)
 
 
