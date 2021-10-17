@@ -15,7 +15,9 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 - [RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework) : Resource Description Framework
 - [solid-server](https://github.com/solid/solidcommunity.net/wiki/Glossary#solid-server)
 - [solidos](https://github.com/solid/solidos) (used to be mashlib) : web app used to display linked data (pod data's or external linked data) implemented by default in NSS
-- [solid specifications](https://github.com/solid/specifications) : set of rules relative to solid server implementation 
+- [solid protocol](https://solidproject.org/TR/protocol) : set of rules relative to solid server implementation and data interoperability
+- [solid specifications](https://github.com/solid/specifications) : 
+- [solid Technical report](https://solidproject.org/TR)
 - SPARQL Query Language for RDF
 - Store, kb ... : graph representation of linked data in computer memory
 - turtle, JsonLD, [RDFa](https://en.wikipedia.org/wiki/RDFa) : RDF syntax notation used to describe linked data
