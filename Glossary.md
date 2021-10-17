@@ -2,7 +2,7 @@ Glossary of Common terms used in the solid environnement.
 You can also see https://github.com/solid/vocab/tree/specification-terms
 
 # Glossary
-- CRUD : Create, Read, Update, Delete (in solid used in conjonction with a RESTful API)
+- [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) : Create, Read, Update, Delete (in solid used in conjonction with a HTTP RESTful API)
 - [CSS](https://github.com/solid/community-server) : Community Solid Server
 - [ESS](https://inrupt.com/products/enterprise-solid-server/) : Enterprise Solid Server
 - HTML : Hyper Text Markup Language
