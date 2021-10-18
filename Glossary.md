@@ -6,10 +6,11 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 - [CSS](https://github.com/solid/community-server) : Community Solid Server
 - [ESS](https://inrupt.com/products/enterprise-solid-server/) : Enterprise Solid Server
 - HTML : Hyper Text Markup Language
-- IDP : WebId Identity Provider
+- IdP : WebID Identity Provider
 - Interoperability
 - LDP : Linked Data Provider
-- [Linked Data](https://www.w3.org/standards/semanticweb/data) 
+- [Linked Data](https://www.w3.org/standards/semanticweb/data)
+- [NSS](https://github.com/solid/node-solid-server) : Node Solid Server 
 - [pod](https://github.com/solid/solidcommunity.net/wiki/Glossary#pod)
 - [PSS](https://github.com/pdsinterop/php-solid-server) : PHP Solid Server
 - [RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework) : Resource Description Framework
@@ -23,21 +24,22 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 - turtle, JsonLD, [RDFa](https://en.wikipedia.org/wiki/RDFa) : RDF syntax notation used to describe linked data
 - [W3C](https://en.wikipedia.org/wiki/World_Wide_Web_Consortium) : World Wide Web Consortium (elaborates recommendations and specifications)
 - [WAC](https://www.w3.org/wiki/WebAccessControl) : Web Access Control
-- WPS : Websocket Pub Sub (notifications)
+- [WebID](https://www.w3.org/wiki/WebID) : Web Identity
+- WPS : [WebSocket](https://en.wikipedia.org/wiki/WebSocket) Pub/Sub (notifications)
 
 
 # Solid environnement
 ## pod
-- a pod is a storage place linked to a webId : ex: https://solidos.solidcommunity.net/profile/card#me
+- a pod is a storage place linked to a WebID : ex: https://solidos.solidcommunity.net/profile/card#me
 - a pod can contain any type of data (linked data, text, music video, ....)
 - pod's are stored on server. Solid servers should be interoperable. This means that a solid app should works on pod's from whatever server is used.
 
 ## solid-server
 - a solid server is accessible through a url : https://solidcommunity.net
-- a solid server can be an IDP (identity provider = provider of webId's), a LDP (linked data provider = pod provider) or both
+- a solid server can be an IdP (identity provider = provider of WebID's), a LDP (linked data provider = pod provider) or both
 
 - example of server
-  - NSS : node-solid-server IDP+LDP open-source. solidcommunity.net is using NSS
+  - NSS : node-solid-server IdP+LDP open-source. solidcommunity.net is using NSS
   - CSS : community-solid-server IDP+LDP open-source
   - PSS : IDP+LDP open-source
   - ESS : enterprise-solid-server developped by inrupt
