@@ -1,6 +1,17 @@
 Some history [solid.community (deprecated) --> solidcommunity.net](https://gitlab.com/solid.community/support/-/wikis/Home/solid.community#solidcommunity)
 
 # Howto
+- error 500 on `https://<pod>/` : this may mean that `https://<pod>/.meta` is invalid.
+  - Goto that link
+  - login and delete the content
+  - try url `https://<pod>/`. If it is OK. You `MUST` add the following content in url `https://<pod>/.meta`. Replace <your pod> with your podName. Check twice.
+```
+# Root Meta resource for the user account
+# Used to discover the account's WebID URI, given the account URI
+<https://<your pod>/profile/card#me>
+  <http://www.w3.org/ns/solid/terms#account>
+  </>.
+```
 - fully remove a pod : [reclaim a subdomain](https://gitlab.com/solid.community/support/-/wikis/home#how-to-reclaim-a-subdomain)
 - restore a pod folder (or folder in a pod) [see backup](https://github.com/solid/solidcommunity.net/wiki/Home/#backup)
 - blacklist pod names [issue#6](https://github.com/solid/solidcommunity.net/issues/6)
