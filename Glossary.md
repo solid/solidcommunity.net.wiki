@@ -7,11 +7,12 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 - [CSS](https://github.com/solid/community-server) : Community Solid Server
 - [ESS](https://inrupt.com/products/enterprise-solid-server/) : Enterprise Solid Server
 - HTML : Hyper Text Markup Language
-- IdP : WebID Identity Provider
+- IdP : WebID Identity Provider (see also OIDC Provider)
 - Interoperability
 - LDP : Linked Data Provider
 - [Linked Data](https://www.w3.org/standards/semanticweb/data)
-- [NSS](https://github.com/solid/node-solid-server) : Node Solid Server 
+- [NSS](https://github.com/solid/node-solid-server) : Node Solid Server
+- OP : OIDC Provider
 - [pod](https://github.com/solid/solidcommunity.net/wiki/Glossary#pod)
 - [PSS](https://github.com/pdsinterop/php-solid-server) : PHP Solid Server
 - [RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework) : Resource Description Framework
