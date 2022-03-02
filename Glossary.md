@@ -5,6 +5,7 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 - ACL : Access Control List
 - [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) : Create, Read, Update, Delete (in solid used in conjonction with a HTTP RESTful API)
 - [CSS](https://github.com/solid/community-server) : Community Solid Server
+- DPoP : [Demonstration of Proof-of-Possession](https://oauth.net/2/dpop/)
 - [ESS](https://inrupt.com/products/enterprise-solid-server/) : Enterprise Solid Server
 - HTML : Hyper Text Markup Language
 - IdP : WebID Identity Provider (see also OIDC Provider)
