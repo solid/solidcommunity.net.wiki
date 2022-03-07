@@ -33,6 +33,38 @@ There are 2 volumes :
 ```
 solid-config : 
   root@solidcommunity:/solid-config  
+  root@solidcommunity:~/solid-config# cat config.json
+  {
+    "root": "/mnt/volume_lon1_01/solid.community",
+    "port": "443",
+    "serverUri": "https://solidcommunity.net",
+    "webid": true,
+    "mount": "/",
+    "configPath": "./config",
+    "configFile": "./config.json",
+    "dbPath": "/mnt/volume_lon1_01/.db",
+    "sslKey": "/etc/letsencrypt/live/solidcommunity.net/privkey.pem",
+    "sslCert": "/etc/letsencrypt/live/solidcommunity.net/fullchain.pem",
+    "multiuser": true,
+    "corsProxy": "/proxy",
+    "redirectHTTPFrom": 80,
+    "disablePasswordChecks": false,
+    "server": {
+      "name": "solidcommunity.net",
+      "description": "An experimental community solid server",
+      "logo": ""
+    },
+    "email": {
+      "host": "smtp.sendgrid.net",
+      "port": "465",
+      "sender": "no-reply@solidcommunity.net",
+      "secure": true,
+      "auth": {
+        "user": "apikey",
+        "pass": "XXXXXXXXXX"
+      }
+    }
+  }
 
 solid app : `/usr/local/bin --> ../lib/node_modules/solid-server/bin/solid`
   # cd /usr/local/lib
