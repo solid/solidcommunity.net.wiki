@@ -24,6 +24,16 @@ There are 2 volumes :
 - /mnt/volume_lon1_03 is used for backup.
 ## Server administration
 ### let's encrypt certificates [issue#18](https://github.com/solid/solidcommunity.net/issues/18)
+- solidcommunity.net is delivered by gandi
+- certificate for solidcommunity.net are created with the gandi plugin.
+  - /etc/letsencrypt/renewal/solidcommunity.net.conf
+  - /etc/letsencrypt/gandi.ini
+- certificate update
+```
+   # certbot renew --dry-run # and after that run : certbot renew
+   # pm2 restart all         # both servers (solidcommunity.net and solidcommunity.net:8443)
+   # TODO a cron job every 2 months
+```
 ### nginx is used 
 - to redirect http to https [issue#8](https://github.com/solid/solidcommunity.net/issues/8)
 - use of defaults parameter are limiting the unit file size
