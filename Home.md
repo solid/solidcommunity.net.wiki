@@ -39,7 +39,7 @@ There are 2 volumes :
 - use of defaults parameter are limiting the unit file size
 ### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
 ### solidcommunity.net instance
-- solid-config : 
+- solid-config file : 
 ```
   root@solidcommunity:/solid-config  
   root@solidcommunity:~/solid-config# cat config.json
@@ -76,6 +76,7 @@ There are 2 volumes :
   }
 
 ```
+- config folder : `/usr/local/bin/config`
 - solid app : `/usr/local/bin --> ../lib/node_modules/solid-server/bin/solid`
 
 ```
@@ -102,6 +103,43 @@ There are 2 volumes :
   - .db location : /mnt/volume_lon1_01/.db
 
 ### solidcommunity.net:8443 test-server instance
+- config file : `/home/solid/test-solid/config.json` must be created once
+```
+root@solidcommunity:/home/solid/test-solid# cat config.json
+{
+  "root": "/mnt/volume_lon1_01/test-solidcommunity.net/data",
+  "port": "8443",
+  "serverUri": "https://solidcommunity.net:8443",
+  "webid": true,
+  "mount": "/",
+  "configPath": "./config",
+  "configFile": "./config.json",
+  "dbPath": "/mnt/volume_lon1_01/test-solidcommunity.net/.db",
+  "sslKey": "/etc/letsencrypt/live/solidcommunity.net/privkey.pem",
+  "sslCert": "/etc/letsencrypt/live/solidcommunity.net/fullchain.pem",
+  "multiuser": true,
+  "corsProxy": "/proxy",
+  "redirectHTTPFrom": 80,
+  "disablePasswordChecks": false,
+  "server": {
+    "name": "test solidcommunity.net",
+    "description": "An experimental community solid server",
+    "logo": ""
+  },
+  "email": {
+    "host": "smtp.sendgrid.net",
+    "port": "465",
+    "sender": "no-reply@solidcommunity.net",
+    "secure": true,
+    "auth": {
+      "user": "apikey",
+      "pass": "XXXXXXXXXX"
+    }
+  }
+}
+
+```
+- config folder : `/home/solid/test-solid/config` always uses default as test
 - app
 ```
   # cd /home/solid/test-solid
