@@ -36,6 +36,10 @@ MANUAL
    # pm2 restart all         # both servers (solidcommunity.net and solidcommunity.net:8443)
 
 AUTO
+ - systemd certs renewal every 2 months
+   /lib/systemd/system/certbot.timer
+ 
+ - cron
    # restart on monday every 3 weeks at 1am to eventually update the certs that are renewed with systemd every 2 months
    0 1 * * 6 [[ $(("( $(date +%s) - $(date +%s --date=20220606) ) / 86400 % 21")) -eq  0 ]] && pm2 restart all
 ```
