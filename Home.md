@@ -168,3 +168,9 @@ root@solidcommunity:/mnt/volume_lon1_01/test-solidcommunity.net# ls -a
 ```
 - Summary logs available at /var/log/solid
 - rsync backup do not delete files for the time being. It shall be implemented someday with a backup rotation.
+
+### various
+- Open a new port :
+  
+  First open the port on the server console. 
+  Then open new port in linux Ubuntu https://www.digitalocean.com/community/tutorials/opening-a-port-on-linux with `ufw`
