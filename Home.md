@@ -29,11 +29,17 @@ There are 2 volumes :
   - /etc/letsencrypt/renewal/solidcommunity.net.conf
   - /etc/letsencrypt/gandi.ini
 - certificate update
+
 ```
+MANUAL
    # certbot renew --dry-run # and after that run : certbot renew
    # pm2 restart all         # both servers (solidcommunity.net and solidcommunity.net:8443)
-   # TODO a cron job every 2 months
+
+AUTO
+   # restart on monday every 3 weeks at 1am to eventually update the certs that are renewed with systemd every 2 months
+   0 1 * * 6 [[ $(("( $(date +%s) - $(date +%s --date=20220606) ) / 86400 % 21")) -eq  0 ]] && pm2 restart all
 ```
+
 ### nginx is used 
 - to redirect http to https [issue#8](https://github.com/solid/solidcommunity.net/issues/8)
 - use of defaults parameter are limiting the unit file size
