@@ -16,13 +16,13 @@ Some history [solid.community (deprecated) --> solidcommunity.net](https://gitla
 - restore a pod folder (or folder in a pod) [see backup](https://github.com/solid/solidcommunity.net/wiki/Home/#backup)
 - blacklist pod names [issue#6](https://github.com/solid/solidcommunity.net/issues/6)
 - migrate old contacts group from NSS < v5.6.7 [issue#50](https://github.com/solid/solidcommunity.net/issues/50)
-# Server Management
+# Servers Management
 ## Server Host
 solidcommunity.net is hosted on a paid plan on DigitalOcean
 There are 2 volumes : 
 - /mnt/volume_lon1_01. It’s 100G, and is approx 50% utilized right now. (june 2021)
 - /mnt/volume_lon1_03 is used for backup.
-## Server administration
+## Servers administration
 ### let's encrypt certificates [issue#18](https://github.com/solid/solidcommunity.net/issues/18)
 - solidcommunity.net is delivered by gandi
 - certificate for solidcommunity.net are created with the gandi plugin.
@@ -44,11 +44,21 @@ AUTO
    0 1 * * 6 [[ $(("( $(date +%s) - $(date +%s --date=20220606) ) / 86400 % 21")) -eq  0 ]] && pm2 restart all
 ```
 
-### nginx is used 
-- to redirect http to https [issue#8](https://github.com/solid/solidcommunity.net/issues/8)
-- use of defaults parameter are limiting the unit file size
+### nginx 
+- redirect http to https [issue#8](https://github.com/solid/solidcommunity.net/issues/8)
+- nginx defaults parameter are limiting the unit file size
 ### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
-### solidcommunity.net instance
+
+### solidcommunity.net backup
+- a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
+```
+  0 1 * * 0 rsync -a /mnt/volume_lon1_01/solid.community/ /mnt/volume_lon1_03/solidcommunity.net/data --stats > /var/log/solid/$(date +\%Y\%m\%d)-data.log
+  0 2 * * 0 rsync -a /mnt/volume_lon1_01/.db/ /mnt/volume_lon1_03/solidcommunity.net/.db --stats > /var/log/solid/$(date +\%Y\%m\%d)-.db.log
+```
+- Summary logs available at /var/log/solid
+- rsync backup do not delete files for the time being. It shall be implemented someday with a backup rotation.
+
+### solidcommunity.net NSS instance
 - solid-config file : 
 ```
   root@solidcommunity:/solid-config  
@@ -112,7 +122,7 @@ AUTO
   - data location : /mnt/volume_lon1_01/solid.community
   - .db location : /mnt/volume_lon1_01/.db
 
-### solidcommunity.net:8443 test-server instance
+### solidcommunity.net:8443 NSS test-server instance
 - config file : `/home/solid/test-solid/config.json` must be created once
 ```
 root@solidcommunity:/home/solid/test-solid# cat config.json
@@ -170,14 +180,37 @@ root@solidcommunity:/home/solid/test-solid# cat config.json
 root@solidcommunity:/mnt/volume_lon1_01/test-solidcommunity.net# ls -a
 .  ..  .db  data
 ```
-### backup
-- a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
+
+### CSS test server
+CSS server test on solidcommunity.net
 ```
-  0 1 * * 0 rsync -a /mnt/volume_lon1_01/solid.community/ /mnt/volume_lon1_03/solidcommunity.net/data --stats > /var/log/solid/$(date +\%Y\%m\%d)-data.log
-  0 2 * * 0 rsync -a /mnt/volume_lon1_01/.db/ /mnt/volume_lon1_03/solidcommunity.net/.db --stats > /var/log/solid/$(date +\%Y\%m\%d)-.db.log
+- git clone https://github.com/SolidOS/css-mashlib /home/solid/test-css
+- mkdir /home/solid/css-config
+- cp -r /home/solid/test-css/config /home/solid/css-config
+- cd /home/solid/css-config
+
+root@solidcommunity:/home/solid/css-config# ls -al
+total 36
+drwxr-xr-x 2 root root 4096 Feb  9 17:58 .
+drwxr-xr-x 5 root root 4096 Feb  9 16:06 ..
+-rw-r--r-- 1 root root 2862 Feb  9 16:06 config-mashlib.json
+-rw-r--r-- 1 root root 3649 Feb  9 16:06 https-mashlib-subdomain-file.json
+-rw-r--r-- 1 root root 3646 Feb  9 16:06 https-mashlib-suffix-file.json
+-rw-r--r-- 1 root root  419 Feb  9 17:58 override-pod-templates-v5.json # from 
+-rw-r--r-- 1 root root  200 Feb  9 17:46 subdomain-3000.sh
+-rw-r--r-- 1 root root 3725 Feb  9 17:30 subdomain-mashlib-v5.json    # from 
+-rw-r--r-- 1 root root 3722 Feb  9 16:06 suffix-mashlib-v5.json       # from
+root@solidcommunity:/home/solid/css-config#
+
+root@solidcommunity:/home/solid/css-config# cat subdomain-3000.sh
+npx community-solid-server -c ../css-config/subdomain-mashlib-v5.json ../css-config/override-pod-templates-v5.json -f /mnt/volume_lon1_01/test-css-subdomain -p 3000 -b https://solidcommunity.net:3000
+root@solidcommunity:/home/solid/css-config#
+
+- cd /home/solid/test-css
+- npm ci
+- pm2 del css-subdomain
+- pm2 start ../css-config/subdomain-3000.sh --name css-subdomain
 ```
-- Summary logs available at /var/log/solid
-- rsync backup do not delete files for the time being. It shall be implemented someday with a backup rotation.
 
 ### various
 - Open a new port :
