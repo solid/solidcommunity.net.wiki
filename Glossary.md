@@ -38,7 +38,7 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 - pod's are stored on server. Solid servers should be interoperable. This means that a solid app should works on pod's from whatever server is used.
 
 ## solid-server
-- a solid server is accessible through a url : https://solidcommunity.net
+- a solid server is accessible through a url : example the community solid server https://solidcommunity.net
 - a solid server can be an IdP (identity provider = provider of WebID's), a LDP (linked data provider = pod provider) or both
 
 - example of server
@@ -52,4 +52,5 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 Linked data are managed with the use of RDF libraries (rdflib.js, N3, ..)
 
 ## solid web app
+FOSDEM presentation by Noël de Martin https://fosdem.org/2023/schedule/event/sovcloud_from_zero_to_hero_with_solid/
 
