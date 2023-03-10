@@ -182,7 +182,9 @@ root@solidcommunity:/mnt/volume_lon1_01/test-solidcommunity.net# ls -a
 ```
 
 ### CSS test server
-CSS server test on solidcommunity.net
+
+#### CSS server test on solidcommunity.net
+
 ```
 - git clone https://github.com/SolidOS/css-mashlib /home/solid/test-css
 - mkdir /home/solid/css-config
@@ -190,17 +192,120 @@ CSS server test on solidcommunity.net
 - cd /home/solid/css-config
 
 root@solidcommunity:/home/solid/css-config# ls -al
-total 36
-drwxr-xr-x 2 root root 4096 Feb  9 17:58 .
+total 40
+drwxr-xr-x 2 root root 4096 Mar  7 17:23 .
 drwxr-xr-x 5 root root 4096 Feb  9 16:06 ..
 -rw-r--r-- 1 root root 2862 Feb  9 16:06 config-mashlib.json
 -rw-r--r-- 1 root root 3649 Feb  9 16:06 https-mashlib-subdomain-file.json
 -rw-r--r-- 1 root root 3646 Feb  9 16:06 https-mashlib-suffix-file.json
--rw-r--r-- 1 root root  419 Feb  9 17:58 override-pod-templates-v5.json # from 
+-rw-r--r-- 1 root root  419 Feb  9 17:58 override-pod-templates-v5.json
 -rw-r--r-- 1 root root  200 Feb  9 17:46 subdomain-3000.sh
--rw-r--r-- 1 root root 3725 Feb  9 17:30 subdomain-mashlib-v5.json    # from 
--rw-r--r-- 1 root root 3722 Feb  9 16:06 suffix-mashlib-v5.json       # from
+-rw-r--r-- 1 root root 3725 Feb  9 17:30 subdomain-mashlib-v5.json
+-rw-r--r-- 1 root root  194 Mar  7 17:23 suffix-3001.sh
+-rw-r--r-- 1 root root 3722 Feb  9 16:06 suffix-mashlib-v5.json
 root@solidcommunity:/home/solid/css-config#
+```
+
+#### CSS subdomain test server : port 3000
+```
+root@solidcommunity:/home/solid/css-config# cat subdomain-mashlib-v5.json
+{
+  "@context": "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^5.0.0/components/context.jsonld",
+  "import": [
+    "css:config/app/main/default.json",
+    "css:config/app/init/initialize-root.json",
+    "css:config/app/setup/disabled.json",
+    "css:config/app/variables/default.json",
+    "css:config/http/handler/default.json",
+    "css:config/http/middleware/websockets.json",
+
+    "css:config/http/static/default.json",
+    "css:config/identity/access/public.json",
+    "css:config/identity/email/default.json",
+    "css:config/identity/handler/default.json",
+    "css:config/identity/ownership/token.json",
+    "css:config/identity/pod/static.json",
+    "css:config/identity/registration/enabled.json",
+    "css:config/ldp/authentication/dpop-bearer.json",
+    "css:config/ldp/authorization/webacl.json",
+    "css:config/ldp/handler/default.json",
+    "css:config/ldp/metadata-parser/default.json",
+    "css:config/ldp/metadata-writer/default.json",
+    "css:config/ldp/modes/default.json",
+    "css:config/storage/backend/file.json",
+    "css:config/storage/key-value/resource-store.json",
+    "css:config/storage/middleware/default.json",
+    "css:config/util/auxiliary/acl.json",
+    "css:config/util/identifiers/subdomain.json",
+
+    "css:config/util/logging/winston.json",
+    "css:config/util/representation-conversion/default.json",
+    "css:config/util/resource-locker/memory.json",
+    "css:config/util/variables/default.json"
+  ],
+  "@graph": [
+    {
+      "comment": [
+        "A filesystem-based server with Databrowser as UI.",
+        "Derived from config/example-https-file.json"
+      ]
+    },
+
+    {
+      "comment": "The key/cert values should be replaces with paths to the correct files. The 'options' block can be removed if not needed.",
+      "@id": "urn:solid-server:default:ServerFactory",
+      "@type": "WebSocketServerFactory",
+      "baseServerFactory": {
+        "@id": "urn:solid-server:default:HttpServerFactory",
+        "@type": "BaseHttpServerFactory",
+        "handler": { "@id": "urn:solid-server:default:HttpHandler" },
+        "options_showStackTrace": { "@id": "urn:solid-server:default:variable:showStackTrace" },
+        "options_https": true,
+        "options_key": "/etc/letsencrypt/live/solidcommunity.net/privkey.pem",
+        "options_cert": "/etc/letsencrypt/live/solidcommunity.net/fullchain.pem"
+      },
+      "webSocketHandler": {
+        "@type": "UnsecureWebSocketsProtocol",
+        "source": { "@id": "urn:solid-server:default:ResourceStore" }
+      }
+    },
+
+    {
+      "comment": "Serve Databrowser as default representation",
+      "@id": "urn:solid-server:default:DefaultUiConverter",
+      "@type": "ConstantConverter",
+      "contentType": "text/html",
+      "filePath": "./node_modules/mashlib/dist/databrowser.html",
+      "options_container": true,
+      "options_document": true,
+      "options_minQuality": 1,
+      "options_disabledMediaRanges": [
+        "image/*",
+        "application/pdf"
+      ]
+    },
+
+    {
+      "comment": "Serve Mashlib static files.",
+      "@id": "urn:solid-server:default:StaticAssetHandler",
+      "@type": "StaticAssetHandler",
+      "assets": [
+        {
+          "StaticAssetHandler:_assets_key": "/mash.css",
+          "StaticAssetHandler:_assets_value": "./node_modules/mashlib/dist/mash.css"
+        },
+        {
+          "StaticAssetHandler:_assets_key": "/mashlib.min.js",
+          "StaticAssetHandler:_assets_value": "./node_modules/mashlib/dist/mashlib.min.js"
+        },
+        {
+          "StaticAssetHandler:_assets_key": "/mashlib.min.js.map",
+          "StaticAssetHandler:_assets_value": "./node_modules/mashlib/dist/mashlib.min.js.map"
+        }
+      ]
+    }
+  ]
+}
 
 root@solidcommunity:/home/solid/css-config# cat subdomain-3000.sh
 npx community-solid-server -c ../css-config/subdomain-mashlib-v5.json ../css-config/override-pod-templates-v5.json -f /mnt/volume_lon1_01/test-css-subdomain -p 3000 -b https://solidcommunity.net:3000
@@ -210,6 +315,19 @@ root@solidcommunity:/home/solid/css-config#
 - npm ci
 - pm2 del css-subdomain
 - pm2 start ../css-config/subdomain-3000.sh --name css-subdomain
+```
+#### CSS suffix test server port 3001
+
+```
+root@solidcommunity:/home/solid/css-config# cat suffix-3001.sh
+npx community-solid-server -c ../css-config/suffix-mashlib-v5.json ../css-config/override-pod-templates-v5.json -f /mnt/volume_lon1_01/test-css-suffix -p 3001 -b https://solidcommunity.net:3001
+root@solidcommunity:/home/solid/css-config#
+
+- cd /home/solid/test-css
+- npm ci
+- pm2 del css-suffix
+- pm2 start ../css-config/suffix-3001.sh --name css-suffix
+
 ```
 
 ### various
