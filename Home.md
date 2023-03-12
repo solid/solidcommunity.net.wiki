@@ -168,7 +168,7 @@ root@solidcommunity:/home/solid/test-solid# cat config.json
 ```
 - new instance
 ```
-  # pm2 start --name test-solid bin/solid -- start
+  # pm2 start --name test-solid /home/solid/test-solid/bin/solid -- start
   # pm2 save
 ```
 - update
@@ -314,7 +314,7 @@ root@solidcommunity:/home/solid/css-config#
 - cd /home/solid/test-css
 - npm ci
 - pm2 del css-subdomain
-- pm2 start ../css-config/subdomain-3000.sh --name css-subdomain
+- pm2 start /home/solid/css-config/subdomain-3000.sh --name css-subdomain
 ```
 #### CSS suffix test server port 3001
 
@@ -326,7 +326,7 @@ root@solidcommunity:/home/solid/css-config#
 - cd /home/solid/test-css
 - npm ci
 - pm2 del css-suffix
-- pm2 start ../css-config/suffix-3001.sh --name css-suffix
+- pm2 start /home/solid/css-config/suffix-3001.sh --name css-suffix
 
 ```
 
