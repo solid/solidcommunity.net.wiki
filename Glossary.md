@@ -32,6 +32,9 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 
 
 # Solid environnement
+## Solid and web 3.0
+Tim Berners Lee presentation at Oxford University 
+https://www.w3.org/2023/Talks/0310-intro-solidos-tbl/intro-to-solidos.html#(1)
 ## pod
 - a pod is a storage place linked to a WebID : ex: https://solidos.solidcommunity.net/profile/card#me
 - a pod can contain any type of data (linked data, text, music video, ....)
