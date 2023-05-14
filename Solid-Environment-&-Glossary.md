@@ -33,8 +33,9 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 
 # Solid environnement
 ## Solid and web 3.0
-Tim Berners Lee presentation at Oxford University 
+- Tim Berners Lee presentation at Oxford University 
 https://www.w3.org/2023/Talks/0310-intro-solidos-tbl/intro-to-solidos.html#(1)
+- [solid project](https://solidproject.org/)
 
 ## Introduction to solid-server behaviour
 https://github.com/CommunitySolidServer/tutorials/blob/main/getting-started.md
