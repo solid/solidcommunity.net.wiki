@@ -1,1 +1,1 @@
-- [#Solid-community-resources](https://github.com/solid)
+- [Solid-community-resources](https://github.com/solid/solidcommunity.net/wiki/Solid-community-resources)
