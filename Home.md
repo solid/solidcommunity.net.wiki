@@ -1,1 +1,1 @@
-- [#solid-community-resources]
+- [#Solid-community-resources]
