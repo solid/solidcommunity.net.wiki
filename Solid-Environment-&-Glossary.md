@@ -60,13 +60,17 @@ Ki
 ## Solid web app
 FOSDEM presentation by Noël de Martin https://fosdem.org/2023/schedule/event/sovcloud_from_zero_to_hero_with_solid/
 
-### - Uses all standards of web2.0
+### - Uses all standards of web 2.0
 
 ### - Solid pod resources
-Are accessed via authenticated REST API following the Solid protocol
+Are accessed via authenticated REST API following the [Solid protocol](https://solidproject.org/TR/protocol)
 
 ### - Linked data
 Linked data are managed with the use of RDF libraries (rdflib.js, N3, ..)
+
+## [SolidOS](https://github.com/solid/solidos)
+- SolidOS is a default solid web app to access solid data on solid-server whose resources/container can be fetched on Unix like file-system
+- NSS allways support SolidOS and CSS with file-system (example: CSS with mashlib recipe)
 
 ## Migrating centrally stored data to pods
 https://forum.solidproject.org/t/migrating-centrally-stored-user-data-to-solid-pods/6423/8
