@@ -35,12 +35,15 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 ## Solid and web 3.0
 Tim Berners Lee presentation at Oxford University 
 https://www.w3.org/2023/Talks/0310-intro-solidos-tbl/intro-to-solidos.html#(1)
-## pod
+
+## Introduction to solid-server behaviour
+https://github.com/CommunitySolidServer/tutorials/blob/main/getting-started.md
+### - pod
 - a pod is a storage place linked to a WebID : ex: https://solidos.solidcommunity.net/profile/card#me
 - a pod can contain any type of data (linked data, text, music video, ....)
 - pod's are stored on server. Solid servers should be interoperable. This means that a solid app should works on pod's from whatever server is used.
 
-## solid-server
+### - solid-server
 - a solid server is accessible through a url : example the community solid server https://solidcommunity.net
 - a solid server can be an IdP (identity provider = provider of WebID's), a LDP (linked data provider = pod provider) or both
 
@@ -51,10 +54,10 @@ https://www.w3.org/2023/Talks/0310-intro-solidos-tbl/intro-to-solidos.html#(1)
   - ESS : enterprise-solid-server developped by inrupt
   - ...
 
-## Linked data
+### - Linked data
 Linked data are managed with the use of RDF libraries (rdflib.js, N3, ..)
 
-## solid web app
+### - solid web app
 FOSDEM presentation by Noël de Martin https://fosdem.org/2023/schedule/event/sovcloud_from_zero_to_hero_with_solid/
 
 ## Migrating centrally stored data to pods
