@@ -57,3 +57,5 @@ Linked data are managed with the use of RDF libraries (rdflib.js, N3, ..)
 ## solid web app
 FOSDEM presentation by Noël de Martin https://fosdem.org/2023/schedule/event/sovcloud_from_zero_to_hero_with_solid/
 
+## Migrating data to a pod
+https://forum.solidproject.org/t/migrating-centrally-stored-user-data-to-solid-pods/6423/8?u=bourgeoa
