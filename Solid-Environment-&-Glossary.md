@@ -54,11 +54,15 @@ https://github.com/CommunitySolidServer/tutorials/blob/main/getting-started.md
   - ESS : enterprise-solid-server developped by inrupt
   - ...
 
+## Solid web app
+FOSDEM presentation by Noël de Martin https://fosdem.org/2023/schedule/event/sovcloud_from_zero_to_hero_with_solid/
+
+### - Uses all standards of web2.0
+
+### - Solid pod resources are accessed via authenticated REST API following the Solid protocol
+
 ### - Linked data
 Linked data are managed with the use of RDF libraries (rdflib.js, N3, ..)
-
-### - solid web app
-FOSDEM presentation by Noël de Martin https://fosdem.org/2023/schedule/event/sovcloud_from_zero_to_hero_with_solid/
 
 ## Migrating centrally stored data to pods
 https://forum.solidproject.org/t/migrating-centrally-stored-user-data-to-solid-pods/6423/8
