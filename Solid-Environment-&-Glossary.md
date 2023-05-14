@@ -38,14 +38,17 @@ https://www.w3.org/2023/Talks/0310-intro-solidos-tbl/intro-to-solidos.html#(1)
 
 ## Introduction to solid-server behaviour
 https://github.com/CommunitySolidServer/tutorials/blob/main/getting-started.md
+Ki
 ### - pod
 - a pod is a storage place linked to a WebID : ex: https://solidos.solidcommunity.net/profile/card#me
+- a pod is a web server
 - a pod can contain any type of data (linked data, text, music video, ....)
-- pod's are stored on server. Solid servers should be interoperable. This means that a solid app should works on pod's from whatever server is used.
+- pod's are stored on a Solid server.
 
 ### - solid-server
 - a solid server is accessible through a url : example the community solid server https://solidcommunity.net
 - a solid server can be an IdP (identity provider = provider of WebID's), a LDP (linked data provider = pod provider) or both
+- Solid servers should be interoperable. This means that a solid app should works on pod's from whatever server is used.
 
 - example of server
   - NSS : node-solid-server IdP+LDP open-source. solidcommunity.net is using NSS
@@ -59,7 +62,8 @@ FOSDEM presentation by Noël de Martin https://fosdem.org/2023/schedule/event/so
 
 ### - Uses all standards of web2.0
 
-### - Solid pod resources are accessed via authenticated REST API following the Solid protocol
+### - Solid pod resources
+Are accessed via authenticated REST API following the Solid protocol
 
 ### - Linked data
 Linked data are managed with the use of RDF libraries (rdflib.js, N3, ..)
