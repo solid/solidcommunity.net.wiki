@@ -1,1 +1,3 @@
+- [Solid Environment](https://github.com/solid/solidcommunity.net/wiki/Solid-Environment-&-Glossary)
+- [Solid Glossary](https://github.com/solid/solidcommunity.net/wiki/Solid-Environment-&-Glossary)
 - [Solid-community-resources](https://github.com/solid/solidcommunity.net/wiki/Solid-community-resources)
