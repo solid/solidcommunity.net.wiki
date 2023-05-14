@@ -1,3 +1,5 @@
-- matrix
-- https://forum.solidproject.org
-- https://github.com/solid
+- matrix chats
+  - [main solid chat](https://app.gitter.im/?updated=1.11.25#/room/#solid_chat:gitter.im)
+  - [Solid matrix chats](https://app.gitter.im/?updated=1.11.25#/room/!vUYWTYtHqQmtlhthvy:matrix.org)
+- [forum](https://forum.solidproject.org)
+- [github solid organisation](https://github.com/solid)
