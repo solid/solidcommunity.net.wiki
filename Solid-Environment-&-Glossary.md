@@ -36,10 +36,11 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 - Tim Berners Lee presentation at Oxford University 
 https://www.w3.org/2023/Talks/0310-intro-solidos-tbl/intro-to-solidos.html#(1)
 - [solid project](https://solidproject.org/)
+- https://www.inrupt.com/videos
 
 ## Introduction to solid-server behaviour
 https://github.com/CommunitySolidServer/tutorials/blob/main/getting-started.md
-Ki
+
 ### - pod
 - a pod is a storage place linked to a WebID : ex: https://solidos.solidcommunity.net/profile/card#me
 - a pod is a web server
