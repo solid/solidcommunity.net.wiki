@@ -22,6 +22,15 @@ solidcommunity.net is hosted on a paid plan on DigitalOcean
 There are 2 volumes : 
 - /mnt/volume_lon1_01. It’s 100G, and is approx 50% utilized right now. (june 2021)
 - /mnt/volume_lon1_03 is used for backup.
+
+### server host lock-out
+If it appears that servers are not at all accessible.
+- call for a restart by Server host Digital Ocean managers
+- there is no clear identification of the issue that appeared with ubuntu 20
+  Clearing the buffer/cache regularly seems to to avoid the pb
+```
+# echo 3 | tee /proc/sys/vm/drop_caches
+```
 ## Servers administration
 ### let's encrypt certificates [issue#18](https://github.com/solid/solidcommunity.net/issues/18)
 - solidcommunity.net is delivered by gandi
