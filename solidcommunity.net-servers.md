@@ -31,6 +31,11 @@ If it appears that servers are not at all accessible.
 ```
 # echo 3 | tee /proc/sys/vm/drop_caches
 ```
+### various
+- Open a new port :
+  
+  First open the port on the server console. 
+  Then open new port in linux Ubuntu https://www.digitalocean.com/community/tutorials/opening-a-port-on-linux with `ufw`
 ## Servers administration
 ### let's encrypt certificates [issue#18](https://github.com/solid/solidcommunity.net/issues/18)
 - solidcommunity.net is delivered by gandi
@@ -338,9 +343,3 @@ root@solidcommunity:/home/solid/css-config#
 - pm2 start /home/solid/css-config/suffix-3001.sh --name css-suffix
 
 ```
-
-### various
-- Open a new port :
-  
-  First open the port on the server console. 
-  Then open new port in linux Ubuntu https://www.digitalocean.com/community/tutorials/opening-a-port-on-linux with `ufw`
