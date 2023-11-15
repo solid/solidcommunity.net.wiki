@@ -33,9 +33,12 @@ If it appears that servers are not at all accessible.
 ```
 ### various
 - Open a new port :
-  
-  First open the port on the server console. 
-  Then open new port in linux Ubuntu https://www.digitalocean.com/community/tutorials/opening-a-port-on-linux with `ufw`
+  Open new port in linux Ubuntu https://www.digitalocean.com/community/tutorials/opening-a-port-on-linux with `ufw`
+- Add a newuser with ssh key : `newuser@solidcommunity.net`
+  - set the `/home/newuser` directory.  Do not create the password.
+
+    https://www.digitalocean.com/community/questions/setting-up-a-new-user-using-ssh.
+  - copy/paste the newuser `ssh public key` in the `/home/newuser/.ssh/authorized_keys`
 ## Servers administration
 ### let's encrypt certificates [issue#18](https://github.com/solid/solidcommunity.net/issues/18)
 - solidcommunity.net is delivered by gandi
