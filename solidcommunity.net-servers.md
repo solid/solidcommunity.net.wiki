@@ -1,5 +1,4 @@
 Some history [solid.community (deprecated) --> solidcommunity.net](https://gitlab.com/solid.community/support/-/wikis/Home/solid.community#solidcommunity)
-* <details><summary>1 <a href="#"> 1- Introduction</a></summary></details>
 # Howto
 - error 500 on `https://<pod>/` : this may mean that `https://<pod>/.meta` is invalid.
   - Goto that link
