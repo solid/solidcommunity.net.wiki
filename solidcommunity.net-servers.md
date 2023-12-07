@@ -202,47 +202,73 @@ root@solidcommunity:/mnt/volume_lon1_01/test-solidcommunity.net# ls -a
 
 #### CSS server test on solidcommunity.net
 
+Each new `major CSS version` imply to update the `configuration file` and the `pm2 bash command file`.
+
+For `minor versions of CSS` or upgrade of `mashlib`, use `minor update`.
+
+- CSS source
+  We are using https://github.com/SolidOS/css-mashlib as the git source for `CSS mashlib recipe` and the `templates resources`
+  - cd /home/solid/git clone https://github.com/SolidOS/css-mashlib test-css
+  - cd ../test-css
+
+#### minor updates
+```
+- cd /home/solid/test-css
+  update `package.json` dependencies
+- npm ci
+- pm2 ls # to display existing running servers
+- pm2 restart css-subdomain
+- pm2 restart css-suffix
+
+```
+#### major update or new installation
 ```
 - git clone https://github.com/SolidOS/css-mashlib /home/solid/test-css
 - mkdir /home/solid/css-config
-- cp -r /home/solid/test-css/config /home/solid/css-config
 - cd /home/solid/css-config
 
 root@solidcommunity:/home/solid/css-config# ls -al
-total 40
-drwxr-xr-x 2 root root 4096 Mar  7 17:23 .
-drwxr-xr-x 5 root root 4096 Feb  9 16:06 ..
--rw-r--r-- 1 root root 2862 Feb  9 16:06 config-mashlib.json
--rw-r--r-- 1 root root 3649 Feb  9 16:06 https-mashlib-subdomain-file.json
--rw-r--r-- 1 root root 3646 Feb  9 16:06 https-mashlib-suffix-file.json
--rw-r--r-- 1 root root  419 Feb  9 17:58 override-pod-templates-v5.json
--rw-r--r-- 1 root root  200 Feb  9 17:46 subdomain-3000.sh
--rw-r--r-- 1 root root 3725 Feb  9 17:30 subdomain-mashlib-v5.json
--rw-r--r-- 1 root root  194 Mar  7 17:23 suffix-3001.sh
--rw-r--r-- 1 root root 3722 Feb  9 16:06 suffix-mashlib-v5.json
-root@solidcommunity:/home/solid/css-config#
+total 64
+drwxr-xr-x 2 root root 4096 Dec  6 17:33 .
+drwxr-xr-x 5 root root 4096 Feb  9  2023 ..
+-rw-r--r-- 1 root root 2862 Feb  9  2023 config-mashlib.json
+-rw-r--r-- 1 root root 3649 Feb  9  2023 https-mashlib-subdomain-file.json
+-rw-r--r-- 1 root root 3646 Feb  9  2023 https-mashlib-suffix-file.json
+-rw-r--r-- 1 root root  419 Feb  9  2023 override-pod-templates-v5.json
+-rw-r--r-- 1 root root  295 Dec  6 15:59 subdomain-3000-v7.sh
+-rw-r--r-- 1 root root  348 Dec  6 17:25 subdomain-3000-v7test.sh
+-rw-r--r-- 1 root root 3725 Feb  9  2023 subdomain-mashlib-v5.json
+-rw-r--r-- 1 root root 4116 Nov 23 18:41 subdomain-mashlib-v7.json
+-rw-r--r-- 1 root root  289 Nov 24 11:06 suffix-3001-v7.sh
+-rw-r--r-- 1 root root  194 Mar  7  2023 suffix-3001.sh
+-rw-r--r-- 1 root root 3722 Feb  9  2023 suffix-mashlib-v5.json
+-rw-r--r-- 1 root root 4117 Nov 24 11:11 suffix-mashlib-v7.json
 ```
 
-#### CSS subdomain test server : port 3000
+#### 1. CSS subdomain test server : port 3000
+
+- configuration file
 ```
-root@solidcommunity:/home/solid/css-config# cat subdomain-mashlib-v5.json
+root@solidcommunity:/home/solid/css-config# cat subdomain-mashlib-v7.json
 {
-  "@context": "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^5.0.0/components/context.jsonld",
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^7.0.0/components/context.jsonld"
+  ],
   "import": [
+    "css:config/app/init/default.json",
     "css:config/app/main/default.json",
-    "css:config/app/init/initialize-root.json",
-    "css:config/app/setup/disabled.json",
     "css:config/app/variables/default.json",
     "css:config/http/handler/default.json",
-    "css:config/http/middleware/websockets.json",
-
+    "css:config/http/middleware/default.json",
+    "css:config/http/notifications/all.json",
+    "css:config/http/server-factory/https.json",
     "css:config/http/static/default.json",
     "css:config/identity/access/public.json",
-    "css:config/identity/email/default.json",
+    "css:config/identity/email/example.json",
     "css:config/identity/handler/default.json",
+    "css:config/identity/oidc/default.json",
     "css:config/identity/ownership/token.json",
     "css:config/identity/pod/static.json",
-    "css:config/identity/registration/enabled.json",
     "css:config/ldp/authentication/dpop-bearer.json",
     "css:config/ldp/authorization/webacl.json",
     "css:config/ldp/handler/default.json",
@@ -251,42 +277,59 @@ root@solidcommunity:/home/solid/css-config# cat subdomain-mashlib-v5.json
     "css:config/ldp/modes/default.json",
     "css:config/storage/backend/file.json",
     "css:config/storage/key-value/resource-store.json",
+    "css:config/storage/location/pod.json",
     "css:config/storage/middleware/default.json",
     "css:config/util/auxiliary/acl.json",
     "css:config/util/identifiers/subdomain.json",
-
     "css:config/util/logging/winston.json",
     "css:config/util/representation-conversion/default.json",
-    "css:config/util/resource-locker/memory.json",
+    "css:config/util/resource-locker/file.json",
     "css:config/util/variables/default.json"
   ],
   "@graph": [
     {
-      "comment": [
-        "A filesystem-based server with Databrowser as UI.",
-        "Derived from config/example-https-file.json"
-      ]
-    },
-
-    {
-      "comment": "The key/cert values should be replaces with paths to the correct files. The 'options' block can be removed if not needed.",
-      "@id": "urn:solid-server:default:ServerFactory",
-      "@type": "WebSocketServerFactory",
-      "baseServerFactory": {
-        "@id": "urn:solid-server:default:HttpServerFactory",
-        "@type": "BaseHttpServerFactory",
-        "handler": { "@id": "urn:solid-server:default:HttpHandler" },
-        "options_showStackTrace": { "@id": "urn:solid-server:default:variable:showStackTrace" },
-        "options_https": true,
-        "options_key": "/etc/letsencrypt/live/solidcommunity.net/privkey.pem",
-        "options_cert": "/etc/letsencrypt/live/solidcommunity.net/fullchain.pem"
+      "comment": "The settings of your email server.",
+      "@type": "Override",
+      "overrideInstance": {
+        "@id": "urn:solid-server:default:EmailSender"
       },
-      "webSocketHandler": {
-        "@type": "UnsecureWebSocketsProtocol",
-        "source": { "@id": "urn:solid-server:default:ResourceStore" }
+      "overrideParameters": {
+        "@type": "BaseEmailSender",
+        "senderName": "no-reply@solidcommunity.net",
+        "emailConfig_host": "smtp.sendgrid.net",
+        "emailConfig_port": 465,
+        "emailConfig_auth_user": "apikey",
+        "emailConfig_auth_pass": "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"
       }
     },
-
+    {
+      "comment": "The location of the new pod templates folder.",
+      "@type": "Override",
+      "overrideInstance": {
+        "@id": "urn:solid-server:default:PodResourcesGenerator"
+      },
+      "overrideParameters": {
+        "@type": "StaticFolderGenerator",
+        "templateFolder": "/home/solid/test-css/templates/pod"
+      }
+    },
+    {
+      "comment": "Where the WebID is located in the generated pod, relative to the root.",
+      "@type": "Override",
+      "overrideInstance": {
+        "@id": "urn:solid-server:default:PodCreator"
+      },
+      "overrideParameters": {
+        "@type": "BasePodCreator",
+        "relativeWebIdPath": "profile/card#me"
+      }
+    },
+    {
+      "comment": [
+        "A filesystem-based server with Databrowser as UI.",
+        "Derived from config/file-no-setup.json"
+      ]
+    },
     {
       "comment": "Serve Databrowser as default representation",
       "@id": "urn:solid-server:default:DefaultUiConverter",
@@ -301,59 +344,68 @@ root@solidcommunity:/home/solid/css-config# cat subdomain-mashlib-v5.json
         "application/pdf"
       ]
     },
-
     {
       "comment": "Serve Mashlib static files.",
       "@id": "urn:solid-server:default:StaticAssetHandler",
       "@type": "StaticAssetHandler",
       "assets": [
         {
-          "StaticAssetHandler:_assets_key": "/mash.css",
-          "StaticAssetHandler:_assets_value": "./node_modules/mashlib/dist/mash.css"
+          "@type": "StaticAssetEntry",
+          "relativeUrl": "/mash.css",
+          "filePath": "./node_modules/mashlib/dist/mash.css"
         },
         {
-          "StaticAssetHandler:_assets_key": "/mashlib.min.js",
-          "StaticAssetHandler:_assets_value": "./node_modules/mashlib/dist/mashlib.min.js"
+          "@type": "StaticAssetEntry",
+          "relativeUrl": "/mashlib.min.js",
+          "filePath": "./node_modules/mashlib/dist/mashlib.min.js"
         },
         {
-          "StaticAssetHandler:_assets_key": "/mashlib.min.js.map",
-          "StaticAssetHandler:_assets_value": "./node_modules/mashlib/dist/mashlib.min.js.map"
+          "@type": "StaticAssetEntry",
+          "relativeUrl": "/mashlib.min.js.map",
+          "filePath": "./node_modules/mashlib/dist/mashlib.min.js.map"
         }
       ]
     }
   ]
 }
-
-root@solidcommunity:/home/solid/css-config# cat subdomain-3000.sh
-npx community-solid-server -c ../css-config/subdomain-mashlib-v5.json ../css-config/override-pod-templates-v5.json -f /mnt/volume_lon1_01/test-css-subdomain -p 3000 -b https://solidcommunity.net:3000
-root@solidcommunity:/home/solid/css-config#
-
+```
+- bash pm2 start
+```
+root@solidcommunity:/home/solid/css-config# cat subdomain-3000-v7.sh
+npx community-solid-server -c /home/solid/css-config/subdomain-mashlib-v7.json -f /mnt/volume_lon1_01/test-css-subdomain -p 3000 -b https://solidcommunity.net:3000 --httpsKey /etc/letsencrypt/live/solidcommunity.net/privkey.pem --httpsCert /etc/letsencrypt/live/solidcommunity.net/fullchain.pem
+```
+- pm2 new instance
+```
 - cd /home/solid/test-css
 - npm ci
 - pm2 del css-subdomain
-- pm2 start /home/solid/css-config/subdomain-3000.sh --name css-subdomain
+- pm2 start /home/solid/css-config/subdomain-3000-v7.sh --name css-subdomain
 ```
-#### CSS suffix test server port 3001
 
+#### 2. CSS suffix test server port 3001
+
+- configuration file
 ```
-root@solidcommunity:/home/solid/css-config# cat suffix-mashlib-v5.json
+root@solidcommunity:/home/solid/css-config# cat suffix-mashlib-v7.json
 {
-  "@context": "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^5.0.0/components/context.jsonld",
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^7.0.0/components/context.jsonld"
+  ],
   "import": [
+    "css:config/app/init/static-root.json",
     "css:config/app/main/default.json",
-    "css:config/app/init/initialize-root.json",
-    "css:config/app/setup/disabled.json",
     "css:config/app/variables/default.json",
     "css:config/http/handler/default.json",
-    "css:config/http/middleware/websockets.json",
-
+    "css:config/http/middleware/default.json",
+    "css:config/http/notifications/all.json",
+    "css:config/http/server-factory/https.json",
     "css:config/http/static/default.json",
     "css:config/identity/access/public.json",
-    "css:config/identity/email/default.json",
+    "css:config/identity/email/example.json",
     "css:config/identity/handler/default.json",
+    "css:config/identity/oidc/default.json",
     "css:config/identity/ownership/token.json",
     "css:config/identity/pod/static.json",
-    "css:config/identity/registration/enabled.json",
     "css:config/ldp/authentication/dpop-bearer.json",
     "css:config/ldp/authorization/webacl.json",
     "css:config/ldp/handler/default.json",
@@ -362,42 +414,59 @@ root@solidcommunity:/home/solid/css-config# cat suffix-mashlib-v5.json
     "css:config/ldp/modes/default.json",
     "css:config/storage/backend/file.json",
     "css:config/storage/key-value/resource-store.json",
+    "css:config/storage/location/pod.json",
     "css:config/storage/middleware/default.json",
     "css:config/util/auxiliary/acl.json",
     "css:config/util/identifiers/suffix.json",
-
     "css:config/util/logging/winston.json",
     "css:config/util/representation-conversion/default.json",
-    "css:config/util/resource-locker/memory.json",
+    "css:config/util/resource-locker/file.json",
     "css:config/util/variables/default.json"
   ],
   "@graph": [
     {
-      "comment": [
-        "A filesystem-based server with Databrowser as UI.",
-        "Derived from config/example-https-file.json"
-      ]
-    },
-
-    {
-      "comment": "The key/cert values should be replaces with paths to the correct files. The 'options' block can be removed if not needed.",
-      "@id": "urn:solid-server:default:ServerFactory",
-      "@type": "WebSocketServerFactory",
-      "baseServerFactory": {
-        "@id": "urn:solid-server:default:HttpServerFactory",
-        "@type": "BaseHttpServerFactory",
-        "handler": { "@id": "urn:solid-server:default:HttpHandler" },
-        "options_showStackTrace": { "@id": "urn:solid-server:default:variable:showStackTrace" },
-        "options_https": true,
-        "options_key": "/etc/letsencrypt/live/solidcommunity.net/privkey.pem",
-        "options_cert": "/etc/letsencrypt/live/solidcommunity.net/fullchain.pem"
+      "comment": "The settings of your email server.",
+      "@type": "Override",
+      "overrideInstance": {
+        "@id": "urn:solid-server:default:EmailSender"
       },
-      "webSocketHandler": {
-        "@type": "UnsecureWebSocketsProtocol",
-        "source": { "@id": "urn:solid-server:default:ResourceStore" }
+      "overrideParameters": {
+        "@type": "BaseEmailSender",
+        "senderName": "no-reply@solidcommunity.net",
+        "emailConfig_host": "smtp.sendgrid.net",
+        "emailConfig_port": 465,
+        "emailConfig_auth_user": "apikey",
+        "emailConfig_auth_pass": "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"
       }
     },
-
+    {
+      "comment": "The location of the new pod templates folder.",
+      "@type": "Override",
+      "overrideInstance": {
+        "@id": "urn:solid-server:default:PodResourcesGenerator"
+      },
+      "overrideParameters": {
+        "@type": "StaticFolderGenerator",
+        "templateFolder": "/home/solid/test-css/templates/pod"
+      }
+    },
+    {
+      "comment": "Where the WebID is located in the generated pod, relative to the root.",
+      "@type": "Override",
+      "overrideInstance": {
+        "@id": "urn:solid-server:default:PodCreator"
+      },
+      "overrideParameters": {
+        "@type": "BasePodCreator",
+        "relativeWebIdPath": "profile/card#me"
+      }
+    },
+    {
+      "comment": [
+        "A filesystem-based server with Databrowser as UI.",
+        "Derived from config/file-no-setup.json"
+      ]
+    },
     {
       "comment": "Serve Databrowser as default representation",
       "@id": "urn:solid-server:default:DefaultUiConverter",
@@ -412,36 +481,41 @@ root@solidcommunity:/home/solid/css-config# cat suffix-mashlib-v5.json
         "application/pdf"
       ]
     },
-
     {
       "comment": "Serve Mashlib static files.",
       "@id": "urn:solid-server:default:StaticAssetHandler",
       "@type": "StaticAssetHandler",
       "assets": [
         {
-          "StaticAssetHandler:_assets_key": "/mash.css",
-          "StaticAssetHandler:_assets_value": "./node_modules/mashlib/dist/mash.css"
+          "@type": "StaticAssetEntry",
+          "relativeUrl": "/mash.css",
+          "filePath": "./node_modules/mashlib/dist/mash.css"
         },
         {
-          "StaticAssetHandler:_assets_key": "/mashlib.min.js",
-          "StaticAssetHandler:_assets_value": "./node_modules/mashlib/dist/mashlib.min.js"
+          "@type": "StaticAssetEntry",
+          "relativeUrl": "/mashlib.min.js",
+          "filePath": "./node_modules/mashlib/dist/mashlib.min.js"
         },
         {
-          "StaticAssetHandler:_assets_key": "/mashlib.min.js.map",
-          "StaticAssetHandler:_assets_value": "./node_modules/mashlib/dist/mashlib.min.js.map"
+          "@type": "StaticAssetEntry",
+          "relativeUrl": "/mashlib.min.js.map",
+          "filePath": "./node_modules/mashlib/dist/mashlib.min.js.map"
         }
       ]
     }
   ]
 }
-
-root@solidcommunity:/home/solid/css-config# cat suffix-3001.sh
-npx community-solid-server -c ../css-config/suffix-mashlib-v5.json ../css-config/override-pod-templates-v5.json -f /mnt/volume_lon1_01/test-css-suffix -p 3001 -b https://solidcommunity.net:3001
-root@solidcommunity:/home/solid/css-config#
-
+```
+- bash pm2 start command
+```
+root@solidcommunity:/home/solid/css-config# cat suffix-3001-v7.sh
+npx community-solid-server -c /home/solid/css-config/suffix-mashlib-v7.json -f /mnt/volume_lon1_01/test-css-suffix -p 3001 -b https://solidcommunity.net:3001 --httpsKey /etc/letsencrypt/live/solidcommunity.net/privkey.pem --httpsCert /etc/letsencrypt/live/solidcommunity.net/fullchain.pem
+```
+- pm2 new instance
+```
 - cd /home/solid/test-css
 - npm ci
 - pm2 del css-suffix
-- pm2 start /home/solid/css-config/suffix-3001.sh --name css-suffix
+- pm2 start /home/solid/css-config/suffix-3001-v7.sh --name css-suffix
 
 ```
