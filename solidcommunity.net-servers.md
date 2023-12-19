@@ -25,9 +25,9 @@ There are 2 volumes :
 
 ### server host lock-out
 If it appears that servers are not at all accessible.
-- call for a restart by Server host Digital Ocean managers
+- ping for a server restart by solidcommunity.net administrators
 - there is no clear identification of the issue that appeared with ubuntu 20
-  Clearing the buffer/cache regularly seems to to avoid the pb
+  Clearing the buffer/cache regularly seems to avoid the pb
 ```
 # echo 3 | tee /proc/sys/vm/drop_caches
 ```
@@ -66,7 +66,7 @@ AUTO
 - nginx defaults parameter are limiting the unit file size
 ### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
 
-### solidcommunity.net backup
+### solidcommunity.net:443 backup
 - a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
 ```
   0 1 * * 0 rsync -a /mnt/volume_lon1_01/solid.community/ /mnt/volume_lon1_03/solidcommunity.net/data --stats > /var/log/solid/$(date +\%Y\%m\%d)-data.log
@@ -75,7 +75,7 @@ AUTO
 - Summary logs available at /var/log/solid
 - rsync backup do not delete files for the time being. It shall be implemented someday with a backup rotation.
 
-### solidcommunity.net NSS instance
+### solidcommunity.net:443 NSS instance
 * <details>
 
   <summary>solid-config file</summary>
@@ -258,7 +258,7 @@ For `minor versions of CSS` or upgrade of `mashlib`, use `minor update`.
   ```
   </details>
 
-#### 1. CSS subdomain test server : port 3000
+#### 1. CSS subdomain test server : https://solidcommunity.net:3000
 
 * <details>
   <summary>configuration file : subdomain-mashlib-v7.json</summary>
@@ -397,7 +397,7 @@ npx community-solid-server -c /home/solid/css-config/subdomain-mashlib-v7.json -
 - pm2 start /home/solid/css-config/subdomain-3000-v7.sh --name css-subdomain
 ```
 
-#### 2. CSS suffix test server port 3001
+#### 2. CSS suffix test server https://solidcommunity.net:3001
 
 * <details>
   <summary>configuration file : suffix-mashlib-v7.json</summary>
