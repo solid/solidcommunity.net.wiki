@@ -387,7 +387,7 @@ For `minor versions of CSS` or upgrade of `mashlib`, use `minor update`.
 - bash file for pm2 start
 ```
 root@solidcommunity:/home/solid/css-config# cat subdomain-3000-v7.sh
-npx community-solid-server -c /home/solid/css-config/subdomain-mashlib-v7.json -f /mnt/volume_lon1_01/test-css-subdomain -p 3000 -b https://solidcommunity.net:3000 --httpsKey /etc/letsencrypt/live/solidcommunity.net/privkey.pem --httpsCert /etc/letsencrypt/live/solidcommunity.net/fullchain.pem
+npx @solid/community-server -c /home/solid/css-config/subdomain-mashlib-v7.json -f /mnt/volume_lon1_01/test-css-subdomain -p 3000 -b https://solidcommunity.net:3000 --httpsKey /etc/letsencrypt/live/solidcommunity.net/privkey.pem --httpsCert /etc/letsencrypt/live/solidcommunity.net/fullchain.pem
 ```
 - pm2 new instance
 ```
@@ -528,7 +528,7 @@ npx community-solid-server -c /home/solid/css-config/subdomain-mashlib-v7.json -
 - bash file for pm2 start command
 ```
 root@solidcommunity:/home/solid/css-config# cat suffix-3001-v7.sh
-npx community-solid-server -c /home/solid/css-config/suffix-mashlib-v7.json -f /mnt/volume_lon1_01/test-css-suffix -p 3001 -b https://solidcommunity.net:3001 --httpsKey /etc/letsencrypt/live/solidcommunity.net/privkey.pem --httpsCert /etc/letsencrypt/live/solidcommunity.net/fullchain.pem
+npx @solid/community-server -c /home/solid/css-config/suffix-mashlib-v7.json -f /mnt/volume_lon1_01/test-css-suffix -p 3001 -b https://solidcommunity.net:3001 --httpsKey /etc/letsencrypt/live/solidcommunity.net/privkey.pem --httpsCert /etc/letsencrypt/live/solidcommunity.net/fullchain.pem
 ```
 - pm2 new instance
 ```
