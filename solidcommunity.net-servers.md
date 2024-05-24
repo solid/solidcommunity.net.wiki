@@ -20,8 +20,21 @@ Some history [solid.community (deprecated) --> solidcommunity.net](https://gitla
 ## Server Host
 solidcommunity.net is hosted on a paid plan on DigitalOcean
 There are 2 volumes : 
-- /mnt/volume_lon1_01. It’s 100G, and is approx 50% utilized right now. (june 2021)
+- /mnt/volume_lon1_01. It’s 100G, and 75% utilized in May 2024 (50% in June 2021)
 - /mnt/volume_lon1_03 is used for backup.
+
+solidcommunity.net accounts statistics :
+
+| date | accounts nb. |
+|----------|-------|
+| 20200117 | 55670 |
+| 20210607 | 57341 |
+| 20211229 | 58306 |
+| 20220603 | 59030 |
+| 20230910 | 59426 |
+| 20230430 | 61023 |
+| 20240226 | 61870 |
+| 20240524 | 62209 |
 
 ### server host lock-out
 If it appears that servers are not at all accessible.
