@@ -38,7 +38,7 @@ solidcommunity.net accounts statistics :
 
 ### server host lock-out
 If it appears that servers are not at all accessible.
-- ping for a server restart by solidcommunity.net administrators
+- ping for a solidcommunity.net droplet server restart by solid DigitalOcean administrators
 - there is no clear identification of the issue that appeared with ubuntu 20
   Clearing the buffer/cache regularly seems to avoid the pb
 ```
