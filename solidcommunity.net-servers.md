@@ -78,6 +78,13 @@ AUTO
 - redirect http to https [issue#8](https://github.com/solid/solidcommunity.net/issues/8)
 - nginx defaults parameter are limiting the unit file size
 ### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
+- nvm : nvm is used to set the node version
+- upgrade node version needs a pm2 reinstall and update
+  All pm2 instances are concerned and need to be reinstalled (improvement needed)
+```
+  # npm install pm2 -g && pm2 update
+```
+
 
 ### solidcommunity.net:443 backup
 - a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
