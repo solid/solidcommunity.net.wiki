@@ -80,6 +80,7 @@ AUTO
 ### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
 - nvm : nvm is used to set the node version
 - upgrade node version needs a pm2 reinstall and update
+  
   All pm2 instances are concerned and need to be reinstalled (improvement needed)
 ```
   # npm install pm2 -g && pm2 update
