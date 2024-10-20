@@ -78,6 +78,7 @@ AUTO
 ### nginx 
 - redirect http to https [issue#8](https://github.com/solid/solidcommunity.net/issues/8)
 - nginx defaults parameter are limiting the unit file size
+
 ### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
 - nvm : nvm is used to set the node version
 - upgrade node version needs a pm2 reinstall and update
@@ -86,7 +87,10 @@ AUTO
 ```
   # npm install pm2 -g && pm2 update
 ```
-
+- node --experimental-modules: needs to be called by launching npm run in pm2
+```
+  # pm2 start --name test-solid npm -- run solid start ## solid calls the use of node --experimental-modules
+```
 
 ### solidcommunity.net:443 backup
 - a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
@@ -216,6 +220,8 @@ AUTO
 - new instance
 ```
   # pm2 start --name test-solid /home/solid/test-solid/bin/solid -- start
+this does not work with node --experimental-modules, you need to call npm
+  # pm2 start --name test-solid npm -- run solid start
   # pm2 save
 ```
 - update
