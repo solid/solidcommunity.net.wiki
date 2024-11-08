@@ -79,6 +79,12 @@ AUTO
 - redirect http to https [issue#8](https://github.com/solid/solidcommunity.net/issues/8)
 - nginx defaults parameter are limiting the unit file size
 
+### email recovery
+
+uses :
+- no-reply@solidcommunity.net
+- smtp.sengrid.net API key
+
 ### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
 - nvm : nvm is used to set the node version
 - upgrade node version needs a pm2 reinstall and update
