@@ -47,7 +47,8 @@ If it appears that servers are not at all accessible.
 ```
 ### various
 - Open a new port :
-  Open new port in linux Ubuntu https://www.digitalocean.com/community/tutorials/opening-a-port-on-linux with `ufw`
+  - Open new port in linux Ubuntu https://www.digitalocean.com/community/tutorials/opening-a-port-on-linux with `ufw`
+  - The port must also be open on Digital Ocean console
 - Add a newuser with ssh key : `newuser@solidcommunity.net`
   - set the `/home/newuser` directory.  Do not create the password.
 
