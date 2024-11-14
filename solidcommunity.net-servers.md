@@ -103,7 +103,7 @@ uses :
 - a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
 ```
   0 1 * * 0 rsync -a /mnt/volume_lon1_01/solid.community/ /mnt/volume_lon1_03/solidcommunity.net/data --stats > /var/log/solid/$(date +\%Y\%m\%d)-data.log
-  0 2 * * 0 rsync -a /mnt/volume_lon1_01/.db/ /mnt/volume_lon1_03/solidcommunity.net/.db --stats > /var/log/solid/$(date +\%Y\%m\%d)-.db.log
+  0 2 * * 0 rsync -a /mnt/volume_lon1_01/.db/oidc/users /mnt/volume_lon1_03/solidcommunity.net/.db/oidc/ --stats > /var/log/solid/$(date +\%Y\%m\%d)-.db-oidc-users.log
 ```
 - Summary logs available at /var/log/solid
 - rsync backup do not delete files for the time being. It shall be implemented someday with a backup rotation.
