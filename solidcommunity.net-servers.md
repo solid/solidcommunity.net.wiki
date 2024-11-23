@@ -94,9 +94,11 @@ uses :
 ```
   # npm install pm2 -g && pm2 update
 ```
-- node --experimental-modules: needs to be called by launching npm run in pm2
+- node --experimental-modules:
+  - needs to be called by launching  `pm2 --node-args='--experimental-require-module'`
+  - or npm -- run
 ```
-  # pm2 start --name test-solid npm -- run solid start ## solid calls the use of node --experimental-modules
+  # pm2 start --name test-solid npm -- run solid start ## `npm -- run solid` calls the use of node --experimental-modules
 ```
 
 ### solidcommunity.net:443 backup
@@ -162,7 +164,7 @@ uses :
 
 ```
   # cd /usr/local/bin
-  # pm2 start solid --node-args='--experimental-require-module' -- start --config-file ~/solid-config/config.json
+  # pm2 --node-args='--experimental-require-module' start solid -- start --config-file ~/solid-config/config.json
   # pm2 save
 
 ```
@@ -227,7 +229,10 @@ uses :
 - new instance
 ```
   # pm2 start --name test-solid /home/solid/test-solid/bin/solid -- start
-this does not work with node --experimental-modules, you need to call npm
+this does not work with node --experimental-modules, you need to 
+add --node-args='--experimental-require-module' parameter to pm2
+  # pm2 --node-args='--experimental-require-module' start --name test-solid /home/solid/test-solid/bin/solid -- start
+or with npm -- run
   # pm2 start --name test-solid npm -- run solid start
   # pm2 save
 ```
