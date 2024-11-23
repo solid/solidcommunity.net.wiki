@@ -162,7 +162,7 @@ uses :
 
 ```
   # cd /usr/local/bin
-  # pm2 start solid -- start --config-file ~/solid-config/config.json
+  # pm2 start solid --node-args='--experimental-require-module' -- start --config-file ~/solid-config/config.json
   # pm2 save
 
 ```
