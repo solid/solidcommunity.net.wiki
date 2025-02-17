@@ -1,4 +1,14 @@
 Some history [solid.community (deprecated) --> solidcommunity.net](https://gitlab.com/solid.community/support/-/wikis/Home/solid.community#solidcommunity)
+
+# update 17 Feb 2025
+We migrated solidcommunity.net to pivot. The server is now working as follows:
+
+* it's using 1.1.1.1 and 8.8.8.8 as its nameservers for outgoing traffic. this works for `host` and for `node` but for some reason not for `ping`. We don't know why but the important thing is that `node` can resolve DNS, which it can, so we'll leave this as it is.
+* we don't know why but after a reboot it needs a networking-restart before the networking comes up. Something is apparently broken in the way the boot order is set up, and it's giving up on DHCP before DHCP is successful. For that, we put a script in the `root` crontab that runs every 2 minutes.
+* so far, the memory increase seems to have had the desired effect, and the server no longer reboots every 3 minutes. we think it should probably be possible to run [solidcommunity.net](http://solidcommunity.net/) on a 4 Gb machine but for now we'll be running it on an 8 Gb machine.
+
+We decided these 3 things are acceptable for the next 6 months or so, and we'll re-evaluate after that. Maybe we should rebuild the droplet from scratch, but for now we'll leave it running as it is.
+
 # Howto
 - error 500 on `https://<pod>/` : this may mean that `https://<pod>/.meta` is invalid.
   - Goto that link
