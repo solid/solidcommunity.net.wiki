@@ -10,3 +10,96 @@ This is a flavour of [CSS](https://github.com/communitysolidserver/communitysoli
 
 This is an experimental server with no garantie as from inception in 2021.
 
+## Server Host
+solidcommunity.net is hosted on a paid plan on DigitalOcean
+There are 2 volumes : 
+- /mnt/volume_lon1_01. It’s 100G, and 75% utilized in May 2024 (50% in June 2021)
+- /mnt/volume_lon1_03 is used for backup.
+
+solidcommunity.net accounts statistics :
+
+| date | accounts nb. |
+|----------|-------|
+| 20200117 | 55670 |
+| 20210607 | 57341 |
+| 20211229 | 58306 |
+| 20220603 | 59030 |
+| 20230910 | 59426 |
+| 20230430 | 61023 |
+| 20240226 | 61870 |
+| 20240524 | 62209 |
+| 20241019 | 62742 |
+
+### server host lock-out
+If it appears that servers are not at all accessible.
+- ping for a solidcommunity.net droplet server restart by solid DigitalOcean administrators
+- there is no clear identification of the issue that appeared with ubuntu 20
+  Clearing the buffer/cache regularly seems to avoid the pb
+```
+# echo 3 | tee /proc/sys/vm/drop_caches
+```
+### various
+- Open a new port :
+  - Open new port in linux Ubuntu https://www.digitalocean.com/community/tutorials/opening-a-port-on-linux with `ufw`
+  - The port must also be open on Digital Ocean console
+- Add a newuser with ssh key : `newuser@solidcommunity.net`
+  - set the `/home/newuser` directory.  Do not create the password.
+
+    https://www.digitalocean.com/community/questions/setting-up-a-new-user-using-ssh.
+  - copy/paste the newuser `ssh public key` in the `/home/newuser/.ssh/authorized_keys`
+## Servers administration
+### let's encrypt certificates [issue#18](https://github.com/solid/solidcommunity.net/issues/18)
+- solidcommunity.net is delivered by gandi
+- certificate for solidcommunity.net are created with the gandi plugin.
+  - /etc/letsencrypt/renewal/solidcommunity.net.conf
+  - /etc/letsencrypt/gandi.ini
+- certificate update
+
+```
+MANUAL
+   # certbot renew --dry-run # and after that run : certbot renew
+   # pm2 restart all         # both servers (solidcommunity.net and solidcommunity.net:8443)
+
+AUTO
+ - systemd certs renewal every 2 months
+   /lib/systemd/system/certbot.timer
+ 
+ - cron
+   # restart on monday every 3 weeks at 1am to eventually update the certs that are renewed with systemd every 2 months
+   0 1 * * 6 [[ $(("( $(date +%s) - $(date +%s --date=20220606) ) / 86400 % 21")) -eq  0 ]] && pm2 restart all
+```
+
+### nginx 
+- redirect http to https [issue#8](https://github.com/solid/solidcommunity.net/issues/8)
+- nginx defaults parameter are limiting the unit file size
+
+### email recovery
+
+uses :
+- no-reply@solidcommunity.net
+- smtp.sengrid.net API key
+
+### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
+- nvm : nvm is used to set the node version
+- upgrade node version needs a pm2 reinstall and update
+  
+  All pm2 instances are concerned and need to be reinstalled (improvement needed)
+```
+  # npm install pm2 -g && pm2 update
+```
+- node --experimental-modules:
+  - needs to be called by launching  `pm2 --node-args='--experimental-require-module'`
+  - or npm -- run
+```
+  # pm2 start --name test-solid npm -- run solid start ## `npm -- run solid` calls the use of node --experimental-modules
+```
+
+### solidcommunity.net backup
+- a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
+```
+  0 1 * * 0 rsync -a /mnt/volume_lon1_01/solid.community/ /mnt/volume_lon1_03/solidcommunity.net/data --stats > /var/log/solid/$(date +\%Y\%m\%d)-data.log
+  0 2 * * 0 rsync -a /mnt/volume_lon1_01/.db/oidc/users /mnt/volume_lon1_03/solidcommunity.net/.db/oidc/ --stats > /var/log/solid/$(date +\%Y\%m\%d)-.db-oidc-users.log
+```
+- Summary logs available at /var/log/solid
+- rsync backup do not delete files for the time being. It shall be implemented someday with a backup rotation.
+
