@@ -87,12 +87,23 @@ uses :
 ```
   # npm install pm2 -g && pm2 update
 ```
-- node --experimental-modules:
-  - needs to be called by launching  `pm2 --node-args='--experimental-require-module'`
-  - or npm -- run
+- create server from git
 ```
-  # pm2 start --name test-solid npm -- run solid start ## `npm -- run solid` calls the use of node --experimental-modules
+  # cd /home/solid/test-pivot
+  # pm2 start --name pivot ./pivot.sh
 ```
+- pm2 commands # pm2 --help
+```
+  # pm2 ls  to list running pm2 instances
+  # pm2 restart pivot after any change in pivot on git or parameters
+
+  # pm2 show pivot to display pivot detail instance
+  # pm2 stop pivot to stop pivot instance
+  # pm2 del to delete pivot instance from pm2
+```
+- pm2 logs
+  Logs are located in `/root/.pm2`
+  sever use `pm2 logrotate`
 
 ### solidcommunity.net backup
 - a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
