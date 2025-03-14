@@ -108,8 +108,8 @@ uses :
 ### solidcommunity.net backup
 - a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
 ```
-  0 1 * * 0 rsync -a /mnt/volume_lon1_01/solid.community/ /mnt/volume_lon1_03/solidcommunity.net/data --stats > /var/log/solid/$(date +\%Y\%m\%d)-data.log
-  0 2 * * 0 rsync -a /mnt/volume_lon1_01/.db/oidc/users /mnt/volume_lon1_03/solidcommunity.net/.db/oidc/ --stats > /var/log/solid/$(date +\%Y\%m\%d)-.db-oidc-users.log
+  0 1 * * 0 # rsync -a --exclude=www/.internal/idp --exclude=www/.internal/locks --exclude=www/.internal/accounts/cookies /mnt/volume_lon1_01/solidcommunity.net/ /mnt/volume_lon1_03/solidcommunity.net.bak/ --stats > /var/log/solid/$(date +\%Y\%m\%d)-data.log
+  
 ```
 - Summary logs available at /var/log/solid
 - rsync backup do not delete files for the time being. It shall be implemented someday with a backup rotation.
