@@ -1,5 +1,5 @@
 The server was created in December 2021 and was running [NSS (nodesolidserver)](https://github.com/nodesolidserver/nodesolidserver)
-On February 16, 2025 IDP and user data have been migrated to CSSv7 structure.
+On February 16, 2025 IDP and user data have been migrated from NSS to CSSv7 structure. https://github.com/nodesolidserver/NSS2CSS
 
 https://solidcommunity.net is now running with [PIVOT](https://github.com/solid-contrib/pivot).
 This is a flavour of [CSS](https://github.com/communitysolidserver/communitysolidserver)
@@ -9,26 +9,32 @@ This is a flavour of [CSS](https://github.com/communitysolidserver/communitysoli
 - and some user friendliness
 
 This is an experimental server with no garantie as from inception in 2021.
+## HowTo
+
+- pod login error/seems invalid : this is usually a network or certificates issue
+  - check network file
+  - letsencrypt certs are automatically renewed and a cronjob restart all pm2 instances once a week on monday 1am
+- list pm2 instances : `pm2 ls`
+- if Pivot is running from git : `# cd /home/solid/test-pivot`
+  - to delete pm2 pivot instance : `# pm2 stop pivot` and `pm2 del pivot`
+  - to create a new instance : `# pm2 start --name pivot xxxxx.sh`
+- to stop/restart pm2 instances : `# pm2 stop pivot`, `pm2 restart pivot`
+- list current logs : `# pm2 logs pivot`
+- pm2 logs are located at `# /root/.pm2` pm2 logs are rotated
+  `# cat /root/.pm2/logs/pivot-error.log` show all restart of pivot instance
+  `# cat /root/.pm2/logs/pivot-out.log` depends on debug level
 
 ## Server Host
-solidcommunity.net is hosted on a paid plan on DigitalOcean
+solidcommunity.net is hosted on a paid plan on DigitalOcean (droplet with 8GB RAM and 65GB disk)
 There are 2 volumes : 
-- /mnt/volume_lon1_01. It’s 100G, and 75% utilized in May 2024 (50% in June 2021)
-- /mnt/volume_lon1_03 is used for backup.
+- /mnt/volume_lon1_01. (100GB) and 75% utilized in May 2024 (50% in June 2021)
+- /mnt/volume_lon1_03 (100GB) is used for backup.
 
 solidcommunity.net accounts statistics :
 
 | date | accounts nb. |
 |----------|-------|
-| 20200117 | 55670 |
-| 20210607 | 57341 |
-| 20211229 | 58306 |
-| 20220603 | 59030 |
-| 20230910 | 59426 |
-| 20230430 | 61023 |
-| 20240226 | 61870 |
-| 20240524 | 62209 |
-| 20241019 | 62742 |
+| 20240216 | 16800 |
 
 ### server host lock-out
 If it appears that servers are not at all accessible.
@@ -78,9 +84,12 @@ AUTO
 uses :
 - no-reply@solidcommunity.net
 - smtp.sengrid.net API key
+### node.js
+ nvm is used to set the node version
+ https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-22-04#option-3-installing-node-using-the-node-version-manager
 
 ### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
-- nvm : nvm is used to set the node version
+
 - upgrade node version needs a pm2 reinstall and update
   
   All pm2 instances are concerned and need to be reinstalled (improvement needed)
