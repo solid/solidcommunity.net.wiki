@@ -15,7 +15,7 @@ This is an experimental server with no garantie as from inception in 2021.
 - if pod login error/seems invalid : this is usually a network or certificates issue
   - check network file xxxxx and eventually recreate it.
   - [check certs](#lets-encrypt-certificates-issue18) : `etc/letsencrypt/live`
-- if [Pivot is running from Git](#run-pivot-from-git) : `# cd /home/solid/test-pivot`
+- if [Pivot is running from Git clone](#run-pivot-from-git) : `# cd /home/solid/test-pivot`
   - run new instance of pivot : `pm2 start --pivot ./pivot-subdomain.sh`
   - pm2 logs are located at `# /root/.pm2` pm2 logs are rotated
     `# cat /root/.pm2/logs/pivot-error.log` show all restart of pivot instance
