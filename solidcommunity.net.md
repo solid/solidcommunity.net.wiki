@@ -26,6 +26,7 @@ This is an experimental server with no garantie as from inception in 2021.
   - to create a new instance : `# pm2 start --name pivot ./pivot-subd.sh`
   - to stop/restart pm2 instances : `# pm2 stop pivot`, `pm2 restart pivot`
   - to list current logs : `# pm2 logs pivot`
+- cron logs `/var/log/solid`
 
 ## Server Host
 solidcommunity.net is hosted on a paid plan on DigitalOcean (droplet with 8GB RAM and 65GB disk)
@@ -72,7 +73,7 @@ MANUAL
    # pm2 restart all         # both servers (solidcommunity.net and solidcommunity.net:8443)
 
 AUTO
- - systemd certs renewal every 2 months
+ - `systemd` certs renewal every 2 months
    /lib/systemd/system/certbot.timer
  
  - cron
@@ -90,7 +91,7 @@ uses :
 - no-reply@solidcommunity.net
 - smtp.sengrid.net API key
 ### node.js
- nvm is used to set the node version
+ `nvm`is used to set the node version
  https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-22-04#option-3-installing-node-using-the-node-version-manager
 
 ### pm2
@@ -134,11 +135,11 @@ node.js instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/q
   # pm2 start --name pivot ./pivot-subdomain.sh.sh
 ```
 ### solidcommunity.net backup
-- a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
+- a root `cron job` every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
 ```
   0 1 * * 0 # rsync -a --exclude=www/.internal/idp --exclude=www/.internal/locks --exclude=www/.internal/accounts/cookies /mnt/volume_lon1_01/solidcommunity.net/ /mnt/volume_lon1_03/solidcommunity.net.bak/ --stats > /var/log/solid/$(date +\%Y\%m\%d)-data.log
   
 ```
-- Summary logs available at /var/log/solid
-- rsync backup do not delete files for the time being. It shall be implemented someday with a backup rotation.
+- Summary logs available at `/var/log/solid`
+- `rsync` backup do not delete files for the time being. It shall be implemented someday with a backup rotation.
 
