@@ -9,11 +9,12 @@ This is a flavour of [CSS](https://github.com/communitysolidserver/communitysoli
 - and some user friendliness
 
 This is an experimental server with no garantie as from inception in 2021.
+
 ## HowTo
 
 - if pod login error/seems invalid : this is usually a network or certificates issue
   - check network file xxxxx and eventually recreate it.
-  - check certs : 
+  - check certs : [check certs](#lets-encrypt-certificates-issue18)
 - list pm2 instances : `pm2 ls`
 - if Pivot is running from git : `# cd /home/solid/test-pivot`
   - to delete pm2 pivot instance : `# pm2 stop pivot` and `pm2 del pivot`
