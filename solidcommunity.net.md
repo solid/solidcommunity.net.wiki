@@ -15,17 +15,17 @@ This is an experimental server with no garantie as from inception in 2021.
 - if pod login error/seems invalid : this is usually a network or certificates issue
   - check network file xxxxx and eventually recreate it.
   - [check certs](#lets-encrypt-certificates-issue18) : `etc/letsencrypt/live`
-- if Pivot is running from git : `# cd /home/solid/test-pivot`
+- if [Pivot is running from Git](#run-pivot-from-git) : `# cd /home/solid/test-pivot`
   - run new instance of pivot : `pm2 start --pivot ./pivot-subdomain.sh`
-- pm2 commands
+  - pm2 logs are located at `# /root/.pm2` pm2 logs are rotated
+    `# cat /root/.pm2/logs/pivot-error.log` show all restart of pivot instance
+    `# cat /root/.pm2/logs/pivot-out.log` depends on debug level
+- [pm2](#pm2) commands
   - to list pm2 instances : `pm2 ls`
   - to delete pm2 pivot instance : `# pm2 stop pivot` and `pm2 del pivot`
   - to create a new instance : `# pm2 start --name pivot ./pivot-subd.sh`
   - to stop/restart pm2 instances : `# pm2 stop pivot`, `pm2 restart pivot`
   - to list current logs : `# pm2 logs pivot`
-- pm2 logs are located at `# /root/.pm2` pm2 logs are rotated
-  `# cat /root/.pm2/logs/pivot-error.log` show all restart of pivot instance
-  `# cat /root/.pm2/logs/pivot-out.log` depends on debug level
 
 ## Server Host
 solidcommunity.net is hosted on a paid plan on DigitalOcean (droplet with 8GB RAM and 65GB disk)
@@ -93,7 +93,8 @@ uses :
  nvm is used to set the node version
  https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-22-04#option-3-installing-node-using-the-node-version-manager
 
-### pm2 : solid-server instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
+### pm2
+node.js instances are managed using [pm2](https://pm2.keymetrics.io/docs/usage/quick-start/)
 
 - upgrade node version needs a pm2 reinstall and update
   
