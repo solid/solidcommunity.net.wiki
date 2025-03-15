@@ -15,12 +15,12 @@ This is an experimental server with no garantie as from inception in 2021.
 - if pod login error/seems invalid : this is usually a network or certificates issue
   - check network file xxxxx and eventually recreate it.
   - [check certs](#lets-encrypt-certificates-issue18) : `etc/letsencrypt`
-- list pm2 instances : `pm2 ls`
 - if Pivot is running from git : `# cd /home/solid/test-pivot`
+  - to list pm2 instances : `pm2 ls`
   - to delete pm2 pivot instance : `# pm2 stop pivot` and `pm2 del pivot`
   - to create a new instance : `# pm2 start --name pivot xxxxx.sh`
-- to stop/restart pm2 instances : `# pm2 stop pivot`, `pm2 restart pivot`
-- list current logs : `# pm2 logs pivot`
+  - to stop/restart pm2 instances : `# pm2 stop pivot`, `pm2 restart pivot`
+  - to list current logs : `# pm2 logs pivot`
 - pm2 logs are located at `# /root/.pm2` pm2 logs are rotated
   `# cat /root/.pm2/logs/pivot-error.log` show all restart of pivot instance
   `# cat /root/.pm2/logs/pivot-out.log` depends on debug level
