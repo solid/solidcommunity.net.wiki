@@ -14,11 +14,13 @@ This is an experimental server with no garantie as from inception in 2021.
 
 - if pod login error/seems invalid : this is usually a network or certificates issue
   - check network file xxxxx and eventually recreate it.
-  - [check certs](#lets-encrypt-certificates-issue18) : `etc/letsencrypt`
+  - [check certs](#lets-encrypt-certificates-issue18) : `etc/letsencrypt/live`
 - if Pivot is running from git : `# cd /home/solid/test-pivot`
+  - run new instance of pivot : `pm2 start --pivot ./pivot-subdomain.sh`
+- pm2 commands
   - to list pm2 instances : `pm2 ls`
   - to delete pm2 pivot instance : `# pm2 stop pivot` and `pm2 del pivot`
-  - to create a new instance : `# pm2 start --name pivot xxxxx.sh`
+  - to create a new instance : `# pm2 start --name pivot ./pivot-subd.sh`
   - to stop/restart pm2 instances : `# pm2 stop pivot`, `pm2 restart pivot`
   - to list current logs : `# pm2 logs pivot`
 - pm2 logs are located at `# /root/.pm2` pm2 logs are rotated
@@ -99,11 +101,6 @@ uses :
 ```
   # npm install pm2 -g && pm2 update
 ```
-- create server from git
-```
-  # cd /home/solid/test-pivot
-  # pm2 start --name pivot ./pivot.sh
-```
 - pm2 commands # pm2 --help
 ```
   # pm2 ls  to list running pm2 instances
@@ -113,10 +110,28 @@ uses :
   # pm2 stop pivot to stop pivot instance
   # pm2 del to delete pivot instance from pm2
 ```
-- pm2 logs
-  Logs are located in `/root/.pm2`
-  sever use `pm2 logrotate`
+- pm2 logs `# /root/.pm2`
 
+  Logs are rotated [pm2 logrotate](https://www.npmjs.com/package/pm2-logrotate) : `pm2 install pm2-logrotate`
+
+### run Pivot from git
+- pivot bash script
+```
+  # cd /home/solid/test-pivot
+  # cat pivot-subdomain.sh
+  npx community-solid-server \
+   -c /home/solid/test-pivot/config/prod.json /home/solid/test-pivot/config-override-solidcommunity.net.json \
+   -f /mnt/volume_lon1_01/solidcommunity.net \
+   -p 443 -b https://solidcommunity.net:443 \
+   --httpsKey /etc/letsencrypt/live/solidcommunity.net/privkey.pem \
+   --httpsCert /etc/letsencrypt/live/solidcommunity.net/fullchain.pem \
+   -m /home/solid/test-pivot
+```
+- create server from git
+```
+  # cd /home/solid/test-pivot
+  # pm2 start --name pivot ./pivot-subdomain.sh.sh
+```
 ### solidcommunity.net backup
 - a root cron job every sunday at 1.00 am the server being CET - 2 hours it should be not heavily used worldwide.
 ```
