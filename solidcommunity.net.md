@@ -11,9 +11,9 @@ This is a flavour of [CSS](https://github.com/communitysolidserver/communitysoli
 This is an experimental server with no garantie as from inception in 2021.
 ## HowTo
 
-- pod login error/seems invalid : this is usually a network or certificates issue
-  - check network file
-  - letsencrypt certs are automatically renewed and a cronjob restart all pm2 instances once a week on monday 1am
+- if pod login error/seems invalid : this is usually a network or certificates issue
+  - check network file xxxxx and eventually recreate it.
+  - check certs : 
 - list pm2 instances : `pm2 ls`
 - if Pivot is running from git : `# cd /home/solid/test-pivot`
   - to delete pm2 pivot instance : `# pm2 stop pivot` and `pm2 del pivot`
@@ -60,6 +60,8 @@ If it appears that servers are not at all accessible.
   - /etc/letsencrypt/renewal/solidcommunity.net.conf
   - /etc/letsencrypt/gandi.ini
 - certificate update
+  - letsencrypt certs are automatically renewed on this Digital Ocean droplet.
+  - A cronjob restart all pm2 instances once a week on monday 1am to update certs on running instances
 
 ```
 MANUAL
