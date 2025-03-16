@@ -15,18 +15,27 @@ This is an experimental server with no garantie as from inception in 2021.
 - if pod login error/seems invalid : this is usually a network or certificates issue
   - check network file xxxxx and eventually recreate it.
   - [check certs](#lets-encrypt-certificates-issue18) : `etc/letsencrypt/live`
-- if [Pivot is running from Git clone](#run-pivot-from-git-clone) : `# cd /home/solid/test-pivot`
+- [Pivot implementation summary from git clone](#run-pivot-from-git-clone) : `# cd /home/solid/test-pivot`
   - run new instance of pivot : `pm2 start --pivot ./pivot-subdomain.sh`
   - pm2 logs are located at `# /root/.pm2` pm2 logs are rotated
     `# cat /root/.pm2/logs/pivot-error.log` show all restart of pivot instance
     `# cat /root/.pm2/logs/pivot-out.log` depends on debug level
+- if Pivot issue, this may come from 
+  - dependencies : `npm ls`
+  - running job :
+    - `pm2 show pivot`
+    - bash script : `cat /home/solid/pivot-test/pivot-subdomain.sh`
+    - components loaded :
+      - `cat /home/solid/test-pivot/config/prod.json`
+      - `cat /home/solid/test-pivot/config-override-solidcommunity.net.json`
 - [pm2](#pm2) commands
   - to list pm2 instances : `pm2 ls`
   - to delete pm2 pivot instance : `# pm2 stop pivot` and `pm2 del pivot`
   - to create a new instance : `# pm2 start --name pivot ./pivot-subd.sh`
   - to stop/restart pm2 instances : `# pm2 stop pivot`, `pm2 restart pivot`
   - to list current logs : `# pm2 logs pivot`
-- cron logs `/var/log/solid`
+- pm2 logs are located at `# /root/.pm2` pm2 logs are rotated
+- `cron logs` `/var/log/solid`
 
 ## Server Host
 solidcommunity.net is hosted on a paid plan on DigitalOcean (droplet with 8GB RAM and 65GB disk)
