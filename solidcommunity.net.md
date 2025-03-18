@@ -37,10 +37,28 @@ This is an experimental server with no garantie as from inception in 2021.
 - pm2 logs are located at `# /root/.pm2` pm2 logs are rotated
 - `cron logs` `/var/log/solid`
 
+## Data structure
+- some language definitions
+  - a pod is https://podName.domain URL (sudomain configuration) and a pod folder
+  - access is with OIDC
+  - Container/Resource are mapped to folders/files with ACL Access Control List)
+- file structure at `/mnt/volume_lon1_01`
+```
+solidcommunity.net
+  |-- pod folders (podName, each user account has one/many pod folders)
+  |-- .internal (used for suffix configuration)
+  |-- www (subdomain configuration)
+     |-- index.html
+     |-- .acl
+     |-- .internal
+           |-- accounts (accounts and indexes to accounts)
+           |-- idp (server cookies and locks)
+           |-- setup (server keys and version)
+```     
 ## Server Host
 solidcommunity.net is hosted on a paid plan on DigitalOcean (droplet with 8GB RAM and 65GB disk)
 There are 2 volumes : 
-- /mnt/volume_lon1_01. (100GB) and 75% utilized in May 2024 (50% in June 2021)
+- /mnt/volume_lon1_01 (100GB) and 75% utilized in May 2024 (50% in June 2021)
 - /mnt/volume_lon1_03 (100GB) is used for backup.
 
 solidcommunity.net accounts statistics :
