@@ -35,6 +35,7 @@ You can also see https://github.com/solid/vocab/tree/specification-terms
 ## Solid and web 3.0
 - Tim Berners Lee presentation at Oxford University 
 https://www.w3.org/2023/Talks/0310-intro-solidos-tbl/intro-to-solidos.html#(1)
+- [solid-architecture](https://www.w3.org/DesignIssues/diagrams/solid/2021-solid-architecture.svg)
 - [solid project](https://solidproject.org/)
 - https://www.inrupt.com/videos
 
