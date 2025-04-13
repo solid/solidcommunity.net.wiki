@@ -110,6 +110,7 @@ AUTO
 
 ### nginx 
 - redirect http to https [issue#8](https://github.com/solid/solidcommunity.net/issues/8)
+- enable http2 [issue#81](https://github.com/solid/solidcommunity.net/issues/81)
 - nginx defaults parameter are limiting the unit file size
 
 ### email recovery
