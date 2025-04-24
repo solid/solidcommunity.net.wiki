@@ -12,6 +12,11 @@ This is an experimental server with no garantie as from inception in 2021.
 
 ## HowTo
 
+- if pod returns 400 trying to login to https://solidcommunity.net, this is usually a browser issue. (incorrect login/logout, corrupted browser authentification, ...) 
+  You could try to clear all local browser server data
+  - first try login in private mode. If it works:
+  - clear all server browser data
+
 - if pod login error/seems invalid : this is usually a network or certificates issue
   - DNS Resolving issue after server restart. Soln: to run this command `sudo systemctl restart systemd-resolved.service` 
   - [check certs](#lets-encrypt-certificates-issue18) : `etc/letsencrypt/live`
