@@ -20,6 +20,7 @@ This is an experimental server with no garantie as from inception in 2021.
 - if pod login error/seems invalid : this is usually a network or certificates issue. It may also be a clock sync issue.
   - DNS Resolving issue after server restart. Soln: to run this command `sudo systemctl restart systemd-resolved.service` 
   - [check certs](#lets-encrypt-certificates-issue18) : `etc/letsencrypt/live`
+  - check clock synchronization
 
 - [Pivot implementation summary from git clone](#run-pivot-from-git-clone) : `# cd /home/solid/test-pivot`
   - run new instance of pivot : `pm2 start --pivot ./pivot-subdomain.sh`
