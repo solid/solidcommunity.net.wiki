@@ -77,3 +77,8 @@ Linked data are managed with the use of RDF libraries (rdflib.js, N3, ..)
 
 ## Migrating centrally stored data to pods
 https://forum.solidproject.org/t/migrating-centrally-stored-user-data-to-solid-pods/6423/8
+
+## Pod Backup/Restore
+You can zip/unzip a folder recursively and download/upload the zip file containing or not the .acl's
+- https://bourgeoa.github.io/solid-filemanager as a zip/unzip with .acl's option
+- https://otto-AA.github.io/solid-filemanager with no .acl's option 
