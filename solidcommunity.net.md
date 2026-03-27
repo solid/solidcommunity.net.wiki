@@ -72,7 +72,8 @@ solidcommunity.net accounts statistics :
 
 | date | accounts nb. |
 |----------|-------|
-| 20240216 | 16800 |
+| 20250216 | 16713 |
+| 20260202 | 18419 |
 
 ### server host lock-out
 If it appears that servers are not at all accessible.
